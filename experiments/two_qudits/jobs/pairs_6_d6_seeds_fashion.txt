@@ -1,0 +1,14 @@
+# d = 6 seeds for the explicit coupling and the two-body class operators, then Fashion-MNIST at d = 6
+same 6 explicit 1
+same 6 twobody_class 1
+same 6 explicit 2
+same 6 twobody_class 2
+fsame 6 uncoupled 0
+fsame 6 explicit 0
+fsame 6 twobody_class 0
+fsame 6 uncoupled 1
+fsame 6 explicit 1
+fsame 6 twobody_class 1
+fsame 6 uncoupled 2
+fsame 6 explicit 2
+fsame 6 twobody_class 2

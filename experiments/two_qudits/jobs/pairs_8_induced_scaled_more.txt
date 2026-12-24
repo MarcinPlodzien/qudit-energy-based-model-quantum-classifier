@@ -1,0 +1,7 @@
+# induced coupling with larger initial class operators (outside the protocol): more seeds and d = 6
+same 4 induced@y4 1
+same 4 induced@y4 2
+same 4 induced@y10 1
+same 4 induced@y10 2
+same 6 induced@y10 0
+same 4 induced@y2 0

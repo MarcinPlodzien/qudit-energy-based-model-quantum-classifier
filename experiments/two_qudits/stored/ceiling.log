@@ -1,0 +1,26 @@
+n  closed form  exhaustive(grid)  MILP optimum  MILP status
+ 2  0.750000   0.750000       0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.0 s)
+ 3  0.750000   0.750000       0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.0 s)
+ 4  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.0 s)
+ 5  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.0 s)
+ 6  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.1 s)
+ 7  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.1 s)
+ 8  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.2 s)
+ 9  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.3 s)
+10  0.750000      -           0.750000     status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal); gap 0.0; 0.5 s)
+n = 10: an optimal rule found by the MILP, pattern Z[a, b] = 1 where the rule says 'same' (rows a, columns b):
+   1 1 1 1 1 1 0 1 0 1
+   0 1 0 1 0 0 0 1 0 0
+   0 1 1 1 0 0 0 1 0 0
+   0 0 0 1 0 0 0 0 0 0
+   0 1 1 1 1 0 0 1 0 1
+   0 1 1 1 1 1 0 1 0 1
+   1 1 1 1 1 1 1 1 0 1
+   0 0 0 1 0 0 0 1 0 0
+   0 0 0 0 0 0 0 0 0 0
+   0 1 1 1 0 0 0 1 0 1
+   g = [ 19.5 -18.  -17.  -20.  -15.   18.5  20.5 -19.  -21.  -16. ]
+   h = [-19.   18.5  17.5  20.5  15.5 -18.  -20.   19.5 -21.   16.5]
+   accuracy on same pairs 0.9000, on different pairs 0.6000, balanced 0.750000
+explicit rule g(a) = a, h(b) = 1/2 - b ('same' iff a >= b), n = 10: same 1.0000, different 0.5000, balanced 0.750000
+rule 'same' only for the digit pair (0, 0): balanced 0.550000

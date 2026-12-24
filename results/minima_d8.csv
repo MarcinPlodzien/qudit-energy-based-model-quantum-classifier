@@ -1,0 +1,7 @@
+dataset,seed,points,minima,missing_labels,correct_endpoint_labels,max_residual,max_chi,random_extra,random_n
+mnist,1,400,9,1,342,2e-11,0.92822807,,0
+fashion,1,400,9,0 4,305,1.59e-11,0.92066206,1,200
+mnist,2,400,9,1,340,2.31e-11,0.93883267,,0
+fashion,2,400,8,4 7,302,9.9e-12,0.90499381,,0
+mnist,0,400,10,,392,1.74e-10,0.97492642,,0
+fashion,0,400,8,0 4,310,7.35e-12,0.89149652,,0

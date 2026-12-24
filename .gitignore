@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+# Data sets are downloaded by scripts/prepare_datasets.py and not committed
+data/raw/
+data/*.npz
+results/logs/
+results/smoke/
+.venv/
+.DS_Store
+*.so
+*.part
+*.partial
+*.log
+results/*_seed*.npz
+results/energy_descent_*.npz
+results/logs_descent/
+experiments/*/results/*.npz
+experiments/gradients/sweep/results/
+experiments/gradients/sweep/predictions/
+experiments/gradients/shots/results/
+# Two-qudit models and their logs; the compact records in experiments/two_qudits/stored are tracked
+experiments/two_qudits/results/
+!experiments/two_qudits/stored/*.log

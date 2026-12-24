@@ -1,0 +1,11 @@
+dataset,d,source,shots_per_basis,n_seeds,accuracy_pct_mean,accuracy_pct_sample_sd,difference_pp_mean,difference_pp_sample_sd,disagreements_mean,disagreements_sample_sd
+mnist,8,sampled_measurement_counts,1,3,78.013333,5.246431,-18.29,5.244435,2116.666667,541.258102
+mnist,8,sampled_measurement_counts,10,3,94.38,0.440341,-1.923333,0.465761,465.333333,41.968242
+mnist,8,sampled_measurement_counts,100,3,96.24,0.132288,-0.063333,0.166533,178.0,30.413813
+mnist,8,sampled_measurement_counts,1000,3,96.323333,0.037859,0.02,0.045826,102.0,33.286634
+mnist,8,exact_born_probabilities,,3,96.303333,0.035119,0.0,0.0,0.0,0.0
+fashion,8,sampled_measurement_counts,1,3,73.196667,5.229544,-13.413333,5.067587,2446.333333,588.26383
+fashion,8,sampled_measurement_counts,10,3,84.943333,0.351188,-1.666667,0.1823,1023.0,87.504286
+fashion,8,sampled_measurement_counts,100,3,86.576667,0.212211,-0.033333,0.087369,472.0,56.929781
+fashion,8,sampled_measurement_counts,1000,3,86.65,0.32187,0.04,0.297153,262.333333,68.193353
+fashion,8,exact_born_probabilities,,3,86.61,0.17,0.0,0.0,0.0,0.0

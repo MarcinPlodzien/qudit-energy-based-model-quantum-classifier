@@ -1,0 +1,37 @@
+d=2 pixels=(3,2) class counts=[6 3 3]
+  mode=single            parameters=  25 loss=1.117333 max|grad|=4.087e-01 max|analytic-FD|=2.353e-10
+  mode=uncoupled         parameters=  45 loss=1.425336 max|grad|=7.369e-01 max|analytic-FD|=2.882e-10
+  mode=induced           parameters=  45 loss=1.382616 max|grad|=6.686e-01 max|analytic-FD|=5.539e-10
+  mode=explicit          parameters=  54 loss=1.356589 max|grad|=5.765e-01 max|analytic-FD|=3.907e-10 (J or c entries: 3.768e-10)
+  mode=induced+explicit  parameters=  54 loss=1.149597 max|grad|=2.699e-01 max|analytic-FD|=3.775e-10 (J or c entries: 2.366e-10)
+  mode=twobody_class     parameters=  69 loss=1.269551 max|grad|=3.228e-01 max|analytic-FD|=5.672e-10 (J or c entries: 5.329e-10)
+  brute-force Kronecker H against solve(), max|dE|: uncoupled 2.66e-15, induced 2.66e-15, explicit 3.55e-15, induced+explicit 3.55e-15, twobody_class 4.44e-15; uncoupled: factorised state against ground state of joint matrix without cross terms, max(1-|overlap|)=8.88e-16
+d=2 pixels=(4,4) class counts=[5 6 1]
+  mode=single            parameters=  29 loss=1.415240 max|grad|=8.635e-01 max|analytic-FD|=4.521e-10
+  mode=uncoupled         parameters=  57 loss=1.121586 max|grad|=4.836e-01 max|analytic-FD|=3.161e-10
+  mode=induced           parameters=  57 loss=0.963340 max|grad|=3.722e-01 max|analytic-FD|=4.257e-10
+  mode=explicit          parameters=  66 loss=1.281246 max|grad|=7.748e-01 max|analytic-FD|=1.146e-09 (J or c entries: 6.105e-10)
+  mode=induced+explicit  parameters=  66 loss=1.087027 max|grad|=4.156e-01 max|analytic-FD|=3.703e-10 (J or c entries: 2.247e-10)
+  mode=twobody_class     parameters=  81 loss=1.186738 max|grad|=3.529e-01 max|analytic-FD|=5.873e-10 (J or c entries: 5.873e-10)
+  brute-force Kronecker H against solve(), max|dE|: uncoupled 4.88e-15, induced 5.33e-15, explicit 4.44e-15, induced+explicit 4.00e-15, twobody_class 4.44e-15; uncoupled: factorised state against ground state of joint matrix without cross terms, max(1-|overlap|)=6.66e-16
+d=3 pixels=(3,2) class counts=[3 6 3]
+  mode=single            parameters=  55 loss=1.137800 max|grad|=3.259e-01 max|analytic-FD|=2.436e-10
+  mode=uncoupled         parameters= 100 loss=1.019149 max|grad|=2.700e-01 max|analytic-FD|=2.679e-10
+  mode=induced           parameters= 100 loss=1.258634 max|grad|=2.490e-01 max|analytic-FD|=5.479e-10
+  mode=explicit          parameters= 164 loss=1.091962 max|grad|=1.578e-01 max|analytic-FD|=6.369e-10 (J or c entries: 3.508e-10)
+  mode=induced+explicit  parameters= 164 loss=1.223653 max|grad|=4.197e-01 max|analytic-FD|=4.672e-10 (J or c entries: 4.569e-10)
+  mode=twobody_class     parameters= 289 loss=1.061866 max|grad|=2.030e-01 max|analytic-FD|=8.926e-10 (J or c entries: 8.926e-10)
+  brute-force Kronecker H against solve(), max|dE|: uncoupled 3.94e-15, induced 4.00e-15, explicit 5.77e-15, induced+explicit 3.11e-15, twobody_class 5.33e-15; uncoupled: factorised state against ground state of joint matrix without cross terms, max(1-|overlap|)=1.55e-15
+d=3 pixels=(4,4) class counts=[8 3 1]
+  mode=single            parameters=  64 loss=0.810137 max|grad|=1.650e-01 max|analytic-FD|=2.470e-10
+  mode=uncoupled         parameters= 127 loss=1.682756 max|grad|=1.078e+00 max|analytic-FD|=5.765e-10
+  mode=induced           parameters= 127 loss=1.004754 max|grad|=2.971e-01 max|analytic-FD|=3.627e-10
+  mode=explicit          parameters= 191 loss=1.023938 max|grad|=4.163e-01 max|analytic-FD|=6.608e-10 (J or c entries: 4.472e-10)
+  mode=induced+explicit  parameters= 191 loss=0.890987 max|grad|=2.525e-01 max|analytic-FD|=5.375e-10 (J or c entries: 5.375e-10)
+  mode=twobody_class     parameters= 316 loss=1.230290 max|grad|=3.404e-01 max|analytic-FD|=1.246e-09 (J or c entries: 1.246e-09)
+  brute-force Kronecker H against solve(), max|dE|: uncoupled 4.00e-15, induced 6.66e-15, explicit 7.11e-15, induced+explicit 5.33e-15, twobody_class 9.77e-15; uncoupled: factorised state against ground state of joint matrix without cross terms, max(1-|overlap|)=1.11e-15
+index-table basis routines against the dense Gell-Mann basis, d=2: ops 0.0e+00, to_coeff 0.0e+00, coeffs(ops(theta)) - theta 2.2e-16
+index-table basis routines against the dense Gell-Mann basis, d=3: ops 2.2e-16, to_coeff 0.0e+00, coeffs(ops(theta)) - theta 4.4e-16
+index-table basis routines against the dense Gell-Mann basis, d=6: ops 2.2e-16, to_coeff 0.0e+00, coeffs(ops(theta)) - theta 2.2e-16
+index-table basis routines against the dense Gell-Mann basis, d=8: ops 6.7e-16, to_coeff 0.0e+00, coeffs(ops(theta)) - theta 8.9e-16
+WORST max|analytic - finite difference| over all cases: 1.246e-09

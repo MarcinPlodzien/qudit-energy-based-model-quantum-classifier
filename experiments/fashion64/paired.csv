@@ -1,0 +1,10 @@
+training,seed,energy_correct,measurement_correct,energy_only,measurement_only,different_both_wrong,different,energy_minus_measurement_pp
+energy,0,8753,8657,199,103,73,375,0.96
+measurement,0,8765,8762,106,103,53,262,0.03
+separate,0,8753,8762,183,192,90,465,-0.09
+energy,1,8767,8690,168,91,80,339,0.77
+measurement,1,8769,8750,112,93,63,268,0.19
+separate,1,8767,8750,196,179,93,468,0.17
+energy,2,8767,8688,169,90,74,333,0.79
+measurement,2,8769,8773,121,125,56,302,-0.04
+separate,2,8767,8773,190,196,96,482,-0.06

@@ -1,0 +1,31 @@
+K=2 d=2 pixels per qudit=(5,5) pairs=12
+  model=uncoupled         parameters=   57 loss=1.944949 max|grad|=1.758e+00 max|analytic-FD| per group: t1 5.05e-10, t2 3.10e-10, y1 2.98e-10, y2 2.63e-10, lng 1.41e-10
+  model=induced           parameters=   57 loss=0.724565 max|grad|=2.071e-01 max|analytic-FD| per group: t1 3.16e-10, t2 3.33e-10, y1 3.46e-10, y2 3.25e-10, lng 5.40e-11
+  model=explicit          parameters=   66 loss=1.633833 max|grad|=1.456e+00 max|analytic-FD| per group: t1 5.72e-10, t2 4.46e-10, y1 4.26e-10, y2 3.04e-10, lng 3.94e-11, J 5.73e-10
+  model=induced+explicit  parameters=   66 loss=2.059553 max|grad|=2.013e+00 max|analytic-FD| per group: t1 8.99e-10, t2 7.88e-10, y1 6.03e-10, y2 4.00e-10, lng 3.08e-10, J 6.78e-10
+  model=twobody_class     parameters=   73 loss=0.824905 max|grad|=3.739e-01 max|analytic-FD| per group: t1 3.99e-10, t2 2.69e-10, lng 1.11e-11, c 4.26e-10
+K=2 d=3 pixels per qudit=(6,6) pairs=12
+  model=uncoupled         parameters=  145 loss=0.723790 max|grad|=3.309e-01 max|analytic-FD| per group: t1 2.57e-10, t2 3.34e-10, y1 2.07e-10, y2 2.66e-10, lng 4.43e-11
+  model=induced           parameters=  145 loss=0.808513 max|grad|=3.381e-01 max|analytic-FD| per group: t1 4.17e-10, t2 6.99e-10, y1 5.33e-10, y2 4.69e-10, lng 6.30e-11
+  model=explicit          parameters=  209 loss=0.854826 max|grad|=3.863e-01 max|analytic-FD| per group: t1 6.47e-10, t2 4.61e-10, y1 4.27e-10, y2 3.27e-10, lng 1.08e-10, J 4.76e-10
+  model=induced+explicit  parameters=  209 loss=0.804155 max|grad|=2.146e-01 max|analytic-FD| per group: t1 6.20e-10, t2 4.91e-10, y1 5.65e-10, y2 4.67e-10, lng 1.23e-10, J 4.45e-10
+  model=twobody_class     parameters=  271 loss=0.749708 max|grad|=1.289e-01 max|analytic-FD| per group: t1 6.38e-10, t2 1.16e-09, lng 1.62e-12, c 7.73e-10
+K=2 d=4 pixels per qudit=(7,7) pairs=10
+  model=uncoupled         parameters=  289 loss=0.613122 max|grad|=6.054e-01 max|analytic-FD| per group: t1 2.70e-10, t2 3.42e-10, y1 2.28e-10, y2 2.66e-10, lng 3.96e-11
+  model=induced           parameters=  289 loss=0.690551 max|grad|=4.162e-01 max|analytic-FD| per group: t1 6.92e-10, t2 7.32e-10, y1 5.74e-10, y2 4.51e-10, lng 4.74e-11
+  model=explicit          parameters=  514 loss=1.264505 max|grad|=1.502e+00 max|analytic-FD| per group: t1 8.85e-10, t2 8.74e-10, y1 6.87e-10, y2 6.30e-10, lng 6.35e-11, J 8.73e-10
+  model=induced+explicit  parameters=  514 loss=0.683086 max|grad|=7.503e-01 max|analytic-FD| per group: t1 4.82e-10, t2 5.85e-10, y1 5.75e-10, y2 6.63e-10, lng 1.57e-11, J 6.71e-10
+  model=twobody_class     parameters=  737 loss=0.640528 max|grad|=1.749e-01 max|analytic-FD| per group: t1 1.05e-09, t2 1.34e-09, lng 7.19e-11, c 1.65e-09
+K=10 d=2 pixels per qudit=(4,4) pairs=14
+  model=uncoupled         parameters=  113 loss=2.577608 max|grad|=7.253e-01 max|analytic-FD| per group: t1 4.54e-10, t2 8.67e-10, y1 6.51e-10, y2 6.58e-10, lng 2.07e-10
+  model=induced           parameters=  113 loss=2.549351 max|grad|=5.081e-01 max|analytic-FD| per group: t1 1.16e-09, t2 4.11e-10, y1 8.18e-10, y2 8.37e-10, lng 7.74e-11
+  model=explicit          parameters=  122 loss=3.670412 max|grad|=1.893e+00 max|analytic-FD| per group: t1 1.26e-09, t2 1.36e-09, y1 1.66e-09, y2 1.75e-09, lng 2.12e-10, J 5.60e-10
+  model=induced+explicit  parameters=  122 loss=2.826074 max|grad|=1.071e+00 max|analytic-FD| per group: t1 5.73e-10, t2 5.07e-10, y1 1.00e-09, y2 8.19e-10, lng 1.97e-10, J 6.76e-10
+  model=twobody_class     parameters=  193 loss=2.823224 max|grad|=1.152e+00 max|analytic-FD| per group: t1 9.81e-10, t2 1.19e-09, lng 2.09e-10, c 2.94e-09
+K=10 d=3 pixels per qudit=(5,5) pairs=14
+  model=uncoupled         parameters=  271 loss=2.219188 max|grad|=2.548e-01 max|analytic-FD| per group: t1 8.86e-10, t2 6.70e-10, y1 8.45e-10, y2 6.73e-10, lng 2.12e-12
+  model=induced           parameters=  271 loss=2.251960 max|grad|=2.444e-01 max|analytic-FD| per group: t1 1.05e-09, t2 1.22e-09, y1 1.48e-09, y2 9.43e-10, lng 3.74e-11
+  model=explicit          parameters=  335 loss=2.844591 max|grad|=1.003e+00 max|analytic-FD| per group: t1 1.33e-09, t2 1.17e-09, y1 1.48e-09, y2 1.18e-09, lng 1.24e-10, J 1.35e-09
+  model=induced+explicit  parameters=  335 loss=2.392957 max|grad|=2.925e-01 max|analytic-FD| per group: t1 8.96e-10, t2 1.12e-09, y1 8.71e-10, y2 1.11e-09, lng 3.79e-11, J 1.00e-09
+  model=twobody_class     parameters=  901 loss=2.637790 max|grad|=6.834e-01 max|analytic-FD| per group: t1 2.47e-09, t2 2.10e-09, lng 1.39e-10, c 3.08e-09
+WORST max|analytic - finite difference| over all cases: 3.085e-09

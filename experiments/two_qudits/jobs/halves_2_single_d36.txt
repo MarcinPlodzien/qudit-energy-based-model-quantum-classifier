@@ -1,0 +1,2 @@
+# one qudit of the joint dimension 36 with the whole image
+mnist 36 single 0

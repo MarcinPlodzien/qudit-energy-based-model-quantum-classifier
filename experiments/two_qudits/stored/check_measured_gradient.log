@@ -1,0 +1,26 @@
+d=2: single-qudit bases M=3, product settings M^2=9, outcomes per setting d^2=4
+d=3: single-qudit bases M=7, product settings M^2=49, outcomes per setting d^2=9
+d=4: single-qudit bases M=7, product settings M^2=49, outcomes per setting d^2=16
+d=5: single-qudit bases M=11, product settings M^2=121, outcomes per setting d^2=25
+d=6: single-qudit bases M=11, product settings M^2=121, outcomes per setting d^2=36
+d=7: single-qudit bases M=15, product settings M^2=225, outcomes per setting d^2=49
+d=8: single-qudit bases M=15, product settings M^2=225, outcomes per setting d^2=64
+d=2 mode=uncoupled         settings=  9 max|E_meas - E|=2.22e-15 |loss diff|=8.88e-16 max|grad_meas - grad_state|=5.00e-16 (max|grad|=8.16e-01) per group: lng 4.4e-16, t1 2.8e-16, t2 2.4e-16, y1 3.6e-16, y2 5.0e-16
+d=2 mode=induced           settings=  9 max|E_meas - E|=1.78e-15 |loss diff|=4.44e-16 max|grad_meas - grad_state|=2.78e-16 (max|grad|=3.28e-01) per group: lng 2.8e-17, t1 8.3e-17, t2 1.8e-16, y1 1.9e-16, y2 2.8e-16
+d=2 mode=explicit          settings=  9 max|E_meas - E|=1.78e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=6.66e-16 (max|grad|=1.09e+00) per group: lng 4.4e-16, t1 4.4e-16, t2 1.9e-16, J 2.6e-16, y1 6.7e-16, y2 2.2e-16
+d=2 mode=induced+explicit  settings=  9 max|E_meas - E|=2.66e-15 |loss diff|=0.00e+00 max|grad_meas - grad_state|=3.33e-16 (max|grad|=8.79e-01) per group: lng 2.2e-16, t1 1.1e-16, t2 1.2e-16, J 1.7e-16, y1 1.7e-16, y2 3.3e-16
+d=2 mode=twobody_class     settings=  9 max|E_meas - E|=2.22e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=2.22e-16 (max|grad|=3.07e-01) per group: lng 5.6e-17, t1 1.3e-16, t2 1.7e-16, c 2.2e-16
+d=3 mode=uncoupled         settings= 49 max|E_meas - E|=2.66e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=5.55e-16 (max|grad|=4.69e-01) per group: lng 4.4e-16, t1 2.2e-16, t2 2.2e-16, y1 3.6e-16, y2 5.6e-16
+d=3 mode=induced           settings= 49 max|E_meas - E|=1.78e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=1.67e-16 (max|grad|=1.19e-01) per group: lng 1.7e-16, t1 7.6e-17, t2 1.1e-16, y1 9.7e-17, y2 1.2e-16
+d=3 mode=explicit          settings= 49 max|E_meas - E|=2.89e-15 |loss diff|=0.00e+00 max|grad_meas - grad_state|=3.33e-16 (max|grad|=3.12e-01) per group: lng 1.2e-16, t1 2.2e-16, t2 9.7e-17, J 1.9e-16, y1 2.8e-16, y2 3.3e-16
+d=3 mode=induced+explicit  settings= 49 max|E_meas - E|=3.55e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=4.44e-16 (max|grad|=1.49e-01) per group: lng 4.4e-16, t1 8.3e-17, t2 6.6e-17, J 8.7e-17, y1 9.7e-17, y2 9.4e-17
+d=3 mode=twobody_class     settings= 49 max|E_meas - E|=2.22e-15 |loss diff|=2.22e-16 max|grad_meas - grad_state|=2.78e-16 (max|grad|=2.02e-01) per group: lng 2.8e-16, t1 1.2e-16, t2 1.4e-16, c 1.8e-16
+d=4 mode=uncoupled         settings= 49 max|E_meas - E|=2.66e-15 |loss diff|=1.11e-15 max|grad_meas - grad_state|=5.55e-16 (max|grad|=3.57e-01) per group: lng 5.6e-16, t1 1.6e-16, t2 1.1e-16, y1 2.2e-16, y2 2.2e-16
+d=4 mode=induced           settings= 49 max|E_meas - E|=3.55e-15 |loss diff|=4.44e-16 max|grad_meas - grad_state|=5.00e-16 (max|grad|=1.42e-01) per group: lng 5.0e-16, t1 8.0e-17, t2 2.8e-16, y1 1.3e-16, y2 1.7e-16
+d=4 mode=explicit          settings= 49 max|E_meas - E|=4.66e-15 |loss diff|=1.11e-15 max|grad_meas - grad_state|=6.66e-16 (max|grad|=2.18e-01) per group: lng 6.7e-16, t1 2.2e-16, t2 1.1e-16, J 1.1e-16, y1 3.1e-16, y2 2.2e-16
+d=4 mode=induced+explicit  settings= 49 max|E_meas - E|=4.44e-15 |loss diff|=4.44e-16 max|grad_meas - grad_state|=3.61e-16 (max|grad|=2.47e-01) per group: lng 1.7e-16, t1 1.7e-16, t2 1.2e-16, J 1.4e-16, y1 2.9e-16, y2 3.6e-16
+   finite shots (d=4, induced+explicit, 10 images, linear inversion without projection): 100 shots per product setting: relative error of the gradient |g_est - g|/|g| = 0.478 +- 0.047, cosine 0.9023, mean |E_est - E| = 0.2383 (5 repetitions)
+   finite shots (d=4, induced+explicit, 10 images, linear inversion without projection): 1000 shots per product setting: relative error of the gradient |g_est - g|/|g| = 0.151 +- 0.009, cosine 0.9893, mean |E_est - E| = 0.0765 (5 repetitions)
+   finite shots (d=4, induced+explicit, 10 images, linear inversion without projection): 10000 shots per product setting: relative error of the gradient |g_est - g|/|g| = 0.042 +- 0.001, cosine 0.9991, mean |E_est - E| = 0.0244 (5 repetitions)
+d=4 mode=twobody_class     settings= 49 max|E_meas - E|=2.66e-15 |loss diff|=0.00e+00 max|grad_meas - grad_state|=3.33e-16 (max|grad|=1.84e-01) per group: lng 3.3e-16, t1 1.5e-16, t2 1.5e-16, c 2.1e-16
+WORST max|gradient from probabilities - gradient from state| over all cases: 6.661e-16

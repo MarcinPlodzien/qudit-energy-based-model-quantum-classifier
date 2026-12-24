@@ -1,0 +1,9 @@
+# induced coupling with larger initial class operators (outside the protocol), then the task with ten labels at
+# d = 4, then the remaining d = 8 models
+same 4 induced@y4 0
+same 4 induced@y10 0
+same 6 induced@y4 0
+sum 4 uncoupled 0
+sum 4 twobody_class 0
+same 8 induced 0
+same 8 induced+explicit 0

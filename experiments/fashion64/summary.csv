@@ -1,0 +1,4 @@
+training,energy_pct_mean,energy_pct_sample_sd,measurement_pct_mean,measurement_pct_sample_sd,energy_minus_measurement_pp_mean,energy_minus_measurement_pp_sample_sd,disagree_pct_mean,disagree_pct_sample_sd
+energy,87.623333,0.080829,86.783333,0.185023,0.84,0.104403,3.49,0.227156
+measurement,87.676667,0.023094,87.616667,0.115036,0.06,0.117898,2.773333,0.215716
+separate,87.623333,0.080829,87.616667,0.115036,0.006667,0.142244,4.716667,0.090738

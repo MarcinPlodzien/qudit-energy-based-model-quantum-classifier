@@ -1,0 +1,25 @@
+model,d,readout,initialisations,mean,sample_sd,runs
+uncoupled,4,energy,3,50.20,0.50,run_same_d4_uncoupled_s0 run_same_d4_uncoupled_s1 run_same_d4_uncoupled_s2
+uncoupled,4,measurement,3,50.21,0.50,run_same_d4_uncoupled_s0 run_same_d4_uncoupled_s1 run_same_d4_uncoupled_s2
+uncoupled,6,energy,3,49.91,0.30,run_same_d6_uncoupled_s0 run_same_d6_uncoupled_s1 run_same_d6_uncoupled_s2
+uncoupled,6,measurement,3,49.91,0.30,run_same_d6_uncoupled_s0 run_same_d6_uncoupled_s1 run_same_d6_uncoupled_s2
+uncoupled,8,energy,1,49.63,0.00,run_same_d8_uncoupled_s0
+uncoupled,8,measurement,1,49.63,0.00,run_same_d8_uncoupled_s0
+induced,4,energy,3,50.08,0.38,run_same_d4_induced_s0 run_same_d4_induced_s1 run_same_d4_induced_s2
+induced,4,measurement,3,50.08,0.39,run_same_d4_induced_s0 run_same_d4_induced_s1 run_same_d4_induced_s2
+induced,6,energy,1,50.59,0.00,run_same_d6_induced_s0
+induced,6,measurement,1,50.59,0.00,run_same_d6_induced_s0
+induced,8,energy,1,49.75,0.00,run_same_d8_induced_s0
+induced,8,measurement,1,49.75,0.00,run_same_d8_induced_s0
+explicit,4,energy,3,90.88,0.52,run_same_d4_explicit_s0 run_same_d4_explicit_s1 run_same_d4_explicit_s2
+explicit,4,measurement,3,90.58,0.45,run_same_d4_explicit_s0 run_same_d4_explicit_s1 run_same_d4_explicit_s2
+explicit,6,energy,3,94.01,0.12,run_same_d6_explicit_s0 run_same_d6_explicit_s1 run_same_d6_explicit_s2
+explicit,6,measurement,3,93.93,0.05,run_same_d6_explicit_s0 run_same_d6_explicit_s1 run_same_d6_explicit_s2
+explicit,8,energy,1,95.26,0.00,run_same_d8_explicit_s0
+explicit,8,measurement,1,95.48,0.00,run_same_d8_explicit_s0
+twobody_class,4,energy,3,93.34,0.08,run_same_d4_twobody_class_s0 run_same_d4_twobody_class_s1 run_same_d4_twobody_class_s2
+twobody_class,4,measurement,3,93.26,0.06,run_same_d4_twobody_class_s0 run_same_d4_twobody_class_s1 run_same_d4_twobody_class_s2
+twobody_class,6,energy,3,95.54,0.06,run_same_d6_twobody_class_s0 run_same_d6_twobody_class_s1 run_same_d6_twobody_class_s2
+twobody_class,6,measurement,3,95.58,0.13,run_same_d6_twobody_class_s0 run_same_d6_twobody_class_s1 run_same_d6_twobody_class_s2
+twobody_class,8,energy,1,96.42,0.00,run_same_d8_twobody_class_s0
+twobody_class,8,measurement,1,96.47,0.00,run_same_d8_twobody_class_s0

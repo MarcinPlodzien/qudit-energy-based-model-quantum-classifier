@@ -1,0 +1,4 @@
+# d = 8, three models, seed 0
+same 8 uncoupled 0
+same 8 explicit 0
+same 8 twobody_class 0

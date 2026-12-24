@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+type: software
+title: "qudit-classifier: code and results of 'Energy-based quantum classifier with qudits'"
+authors:
+  - family-names: "Płodzień"
+    given-names: "Marcin"
+    orcid: "https://orcid.org/0000-0002-0835-1644"
+version: "1.0.0"
+repository-code: "https://github.com/MarcinPlodzien/qudit-energy-based-model-quantum-classifier"
+license: MIT
+keywords:
+  - qudit
+  - energy-based model
+  - quantum machine learning
+  - classification
+  - JAX
+preferred-citation:
+  type: article
+  title: "Energy-based quantum classifier with qudits"
+  authors:
+    - family-names: "Płodzień"
+      given-names: "Marcin"
+      orcid: "https://orcid.org/0000-0002-0835-1644"
+  year: 2026

@@ -1,0 +1,5 @@
+run,dataset,d,loss,seed,gamma,seconds,energy_max_deviation,measurement_max_deviation,single_state_max_deviation,energy_changed,measurement_changed,energy_accuracy_first,energy_accuracy_remaining,measurement_accuracy_first,measurement_accuracy_remaining,largest_expectation_differs_from_measurement,readouts_agree_first
+fashion_d64_energy_seed1,fashion,64,energy,1,2.357449531555176,4760,0.00017945241856409666,6.153153436527781e-05,0.0003083207690224299,0,0,0.8885,0.87375,0.8745,0.867625,1,0.9625
+fashion_d64_energy_seed2,fashion,64,energy,2,2.3712551593780518,4762,0.00016802639962065768,4.692237956138712e-05,0.00033232320814136074,0,0,0.881,0.875625,0.8755,0.867125,3,0.9725
+fashion_d64_measurement_seed1,fashion,64,measurement,1,2.321427822113037,2419,0.00016529916069885076,6.226052532221082e-05,0.00037655590287499763,0,0,0.886,0.874625,0.88,0.87375,6,0.976
+fashion_d64_measurement_seed2,fashion,64,measurement,2,2.238023519515991,2431,0.0001882474192314021,3.5371340984413635e-05,0.0003882275100863808,0,0,0.8865,0.8745,0.878,0.877125,0,0.9695

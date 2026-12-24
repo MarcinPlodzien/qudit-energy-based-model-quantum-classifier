@@ -1,0 +1,5 @@
+# spread of the uncoupled model over initialisations
+same 4 uncoupled 1
+same 4 uncoupled 2
+same 6 uncoupled 1
+same 6 uncoupled 2

@@ -1,0 +1,7 @@
+# spread over initialisations at d = 4: two-body class operators, explicit and induced coupling
+same 4 twobody_class 1
+same 4 twobody_class 2
+same 4 explicit 1
+same 4 explicit 2
+same 4 induced 1
+same 4 induced 2
