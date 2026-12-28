@@ -49,7 +49,7 @@ def test_draw_pairs_same_task_distribution(mnist):
     c3 = cidx[3]
     cnt = np.bincount(np.searchsorted(c3, iA[same & (a == 3)]), minlength=len(c3))
     assert chisquare(cnt).pvalue > 1e-4
-    # for every image, the two kinds of pairs are equally probable given its digit (used in Appendix C 2):
+    # for every image, the two kinds of pairs are equally probable given its digit (used in Sec. IV B):
     # P(same | digit of A = a) = 1/2 for every a
     for dgt in range(10):
         frac = (lab[a == dgt] == 0).mean()
@@ -152,7 +152,7 @@ def test_ceiling_n10_random_search_and_paper_rule():
         g, h = rng.normal(size=n), rng.normal(size=n) + rng.normal()
         best = max(best, balanced(g[:, None] + h[None, :] < 0))
     assert best <= 0.75 + 1e-12
-    # the rule of the paper: g(A) = -a, h(B) = b - 1/2, answer "same" when g + h < 0
+    # a rule that reaches the bound: g(A) = -a, h(B) = b - 1/2, answer "same" when g + h < 0
     a = np.arange(n)
     Z = (-a[:, None] + a[None, :] - 0.5) < 0
     assert np.array_equal(Z, a[:, None] >= a[None, :])
@@ -184,7 +184,7 @@ def test_ceiling_holds_for_scores_of_images_not_only_digits(mnist):
 
 
 def test_expected_loss_of_additive_scores_is_minimal_at_zero():
-    """Appendix C 2: with zeta = -gamma (g_a + h_b) the expected cross-entropy over the pair distribution is
+    """Sec. IV B: with zeta = -gamma (g_a + h_b) the expected cross-entropy over the pair distribution is
     minimal (ln 2) at g + h = 0."""
     n = 10
     Wsame = np.eye(n) / n * 0.5

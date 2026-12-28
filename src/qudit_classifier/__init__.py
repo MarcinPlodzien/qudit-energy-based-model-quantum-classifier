@@ -1,7 +1,7 @@
-"""qudit_classifier: code of the paper "Energy-based quantum classifier with qudits".
+"""qudit_classifier: code of the paper "Energy-based quantum machine learning model for classification with qudits".
 
-This package is the energy-based image classifier that consists of a single qudit (Secs. III and IV of the paper).
-The two coupled qudits of Sec. V are in experiments/two_qudits.
+This package is the energy-based image classifier that consists of a single qudit (Secs. II and III of the paper).
+The two coupled qudits of Sec. IV are in experiments/two_qudits.
 
 Every pixel (i, j) of an image x with L^2 pixels carries a trained Hermitian d x d matrix, the pixel operator X_ij,
 and every class k = 1, ..., K a trained Hermitian matrix, the class operator Y_k. An image x and a class vector y in

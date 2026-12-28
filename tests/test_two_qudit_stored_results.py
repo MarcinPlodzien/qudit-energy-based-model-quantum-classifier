@@ -1,4 +1,4 @@
-"""Stored two-qudit runs: the numbers of Table I, Fig. 6 and Sec. V C from the compact records, and, when the model
+"""Stored two-qudit runs: the numbers behind Secs. IV B and IV C from the compact records, and, when the model
 files and the images are present, the stored predictions from the stored operators and the equations."""
 
 from pathlib import Path
@@ -61,8 +61,8 @@ def test_labels_of_the_records_are_the_test_lists():
         assert np.array_equal(r["labels"], reference)          # the 10 000 MNIST test labels in the original order
 
 
-# ------------------------------------------------------------------------------------------------ paper numbers
-def test_table_I_numbers():
+# ------------------------------------------------------------------------------------------------ reference numbers
+def test_numbers_of_the_divided_images():
     acc = lambda d, m, s: (100 * ACC["mnist", d, m, s]["acc_energy"], 100 * ACC["mnist", d, m, s]["acc_measurement"])
     d6 = {"single": 95.41, "uncoupled": (96.24, 94.40), "induced": (96.14, 94.92), "explicit": (96.43, 95.17),
           "twobody_class": (96.62, 95.17)}
@@ -85,19 +85,19 @@ def test_table_I_numbers():
     assert round(acc(36, "single", 0)[0], 2) == 97.42
     sem = lambda x: x.std(ddof=1) / np.sqrt(len(x))
     # differences with the standard error of the mean of the paired differences (same initialisation)
-    paper = {("uncoupled", "single", 0): (0.37, 0.13), ("explicit", "uncoupled", 0): (0.12, 0.07),
+    reference = {("uncoupled", "single", 0): (0.37, 0.13), ("explicit", "uncoupled", 0): (0.12, 0.07),
              ("twobody_class", "uncoupled", 0): (0.37, 0.09), ("explicit", "uncoupled", 1): (0.67, 0.12),
              ("twobody_class", "uncoupled", 1): (1.37, 0.14)}
-    for (a, b, col), (m, s) in paper.items():
+    for (a, b, col), (m, s) in reference.items():
         diff = vals[a][:, col] - vals[b][:, col]
         assert (round(diff.mean(), 2), round(sem(diff), 2)) == (m, s), (a, b, col, diff.mean(), sem(diff))
-    # numbers of operator coefficients quoted in the text (ln gamma is one more parameter)
+    # numbers of operator coefficients (ln gamma is one more parameter)
     assert HALVES["mnist", 6, "uncoupled", 0]["n_parameters"] - 1 == 28944
     assert HALVES["mnist", 6, "single", 0]["n_parameters"] - 1 == 28584
     assert HALVES["mnist", 36, "single", 0]["n_parameters"] - 1 == 1029024
 
 
-def test_fig6_and_text_numbers_of_the_pair_task():
+def test_plot_and_text_numbers_of_the_pair_task():
     def stat(task, d, mode, seeds=(0, 1, 2), key="bal_energy"):
         v = np.array([100 * ACC[task, d, mode, s][key] for s in seeds])
         return v.mean(), (v.std(ddof=1) if len(v) > 1 else 0.0)
@@ -115,7 +115,7 @@ def test_fig6_and_text_numbers_of_the_pair_task():
         assert round(stat("same", 8, mode, seeds=(0,))[0], 2) == m
     for mode, m in (("uncoupled", 48.7), ("explicit", 90.5), ("twobody_class", 91.5)):
         assert round(stat("fsame", 6, mode)[0], 1) == m, (mode, stat("fsame", 6, mode))
-    # sum task: the paper quotes balanced accuracies; the labels of the test list are not equally frequent, so the
+    # sum task: the reference values are balanced accuracies; the labels of the test list are not equally frequent, so the
     # plain accuracies differ
     assert round(100 * ACC["sum", 4, "uncoupled", 0]["bal_energy"], 1) == 10.2
     assert round(100 * ACC["sum", 4, "twobody_class", 0]["bal_energy"], 1) == 86.7
@@ -155,11 +155,11 @@ def test_entropy_numbers_and_claim_true_label_lower():
             assert r["entropy_largest"] < 1e-9
 
 
-def test_report_agrees_with_the_paper(capsys):
+def test_report_agrees_with_the_reference_values(capsys):
     import report
 
     report.main(check=True, write=False)
-    assert "All numbers agree with the paper." in capsys.readouterr().out
+    assert "All numbers agree with the reference values." in capsys.readouterr().out
 
 
 # ------------------------------------------------------------------------------------------------ model files
@@ -241,7 +241,7 @@ def test_halves_predictions_follow_from_stored_operators(mnist, mode):
 
 @needs_models
 def test_uncoupled_pair_model_is_exactly_additive_on_stored_run(mnist):
-    """Stored uncoupled model: E_same - E_diff = g(A) + h(B) on real images, for both readouts, Eq. (46)."""
+    """Stored uncoupled model: E_same - E_diff = g(A) + h(B) on real images, for both readouts, Eq. (30)."""
     tr, dtr, te, dte = mnist
     z = dict(np.load(model_file("pairs", "same", 4, "uncoupled", 0)))
     p = params_of(z)

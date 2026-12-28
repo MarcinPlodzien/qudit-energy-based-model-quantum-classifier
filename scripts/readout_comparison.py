@@ -1,4 +1,4 @@
-"""Reproduce Table II using stored test counts. Average before rounding."""
+"""Reproduce Table I using stored test counts. Average before rounding."""
 
 from pathlib import Path
 import csv

@@ -1,4 +1,4 @@
-"""Pairs of images and their labels (paper, Sec. V C).
+"""Pairs of images and their labels (paper, Sec. IV B).
 
 Task "same":  K = 2, label 0 = "same digit", label 1 = "different digit". Balanced: exactly half of the pairs are
               "same". Same pairs: digit class uniform over 0..9, then two distinct images of that class, uniform.

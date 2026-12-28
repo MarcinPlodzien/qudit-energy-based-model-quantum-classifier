@@ -3,13 +3,13 @@
 Nothing here imports the tested code. Every Hamiltonian is built term by term from Kronecker products and explicit
 squares, as printed in the paper:
 
-  single qudit   H(x, y) = 1/2 sum_p (X_p - x_p)^2 + 1/2 sum_k (Y_k - y_k)^2                      Eq. (12)
-  two qudits     X^(1)_p = M^(1)_p (x) 1, X^(2)_p = 1 (x) M^(2)_p                                    Eq. (43)
+  single qudit   H(x, y) = 1/2 sum_p (X_p - x_p)^2 + 1/2 sum_k (Y_k - y_k)^2                      Eq. (1)
+  two qudits     X^(1)_p = M^(1)_p (x) 1, X^(2)_p = 1 (x) M^(2)_p                                    Eq. (27)
      induced        Y_k = Y1_k (x) 1 + 1 (x) Y2_k, full square
      uncoupled      induced minus sum_k Y1_k (x) Y2_k
-     explicit       uncoupled + sum_{mu,nu>=1} J_mu,nu L_mu (x) L_nu                                 Eq. (44)
+     explicit       uncoupled + sum_{mu,nu>=1} J_mu,nu L_mu (x) L_nu                                 Eq. (28)
      induced+explicit   induced + the same J term
-     twobody_class  Y_k = sum_{a,b>=0} c_kab L_a (x) L_b, full square                               Eq. (45)
+     twobody_class  Y_k = sum_{a,b>=0} c_kab L_a (x) L_b, full square                               Eq. (29)
 
 The only convention shared with the code is the order of the basis matrices in a coefficient vector (identity; for
 every pair i < j in row-major order the symmetric and then the antisymmetric matrix; the d - 1 diagonal matrices),
@@ -51,7 +51,7 @@ def class_vectors(freq, kappa):
 
 
 def h_single(w, v, x, y):
-    """Single qudit, Eq. (12): w (N, d^2), v (K, d^2), x (N,), y (K,)."""
+    """Single qudit, Eq. (1): w (N, d^2), v (K, d^2), x (N,), y (K,)."""
     d = int(round(np.sqrt(w.shape[1])))
     I = np.eye(d)
     H = np.zeros((d, d), complex)
@@ -102,7 +102,7 @@ def ground(H):
 
 
 def loss_from_energies(E, classes, gamma):
-    """Eqs. (18)-(20): mean of gamma E_kn + ln sum_k exp(-gamma E_k)."""
+    """Eqs. (9)-(11): mean of gamma E_kn + ln sum_k exp(-gamma E_k)."""
     E = np.asarray(E)
     n = len(classes)
     return float(np.mean(gamma * E[np.arange(n), classes] + np.log(np.exp(-gamma * E).sum(1))))

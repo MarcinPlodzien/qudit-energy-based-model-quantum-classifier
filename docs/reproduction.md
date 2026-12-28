@@ -4,13 +4,14 @@
 
 The [README](../README.md) gives the offline commands. Use Python 3.13 with [requirements.txt](../requirements.txt) for training. The archived runs used Python 3.13.5 on Linux CPUs. The runner sets the local import path, CPU backend, BLAS thread counts and the precision for each child process. The [vendored Quimera.jax modules](../vendor/README.md) are pinned to the source used in the experiments. The default configuration uses NumPy for ground-state preparation in the dimension sweep. No compiler is needed for that configuration.
 
-Run `python reproduce.py check` in an unchanged checkout. It checks [data digests](../CHECKSUMS.sha256), the run manifest, class predictions and paired counts on both test sets. The optional checkpoint ZIP is checked separately. `python reproduce.py two-qudit-check` does the same for the two-qudit runs of Sec. V. For retraining or recomputing tables, use a second checkout or a copy. The evaluation commands rewrite their summary files. Timings, compressed bytes and roundoff can differ on other machines. Keep Python assertions enabled.
+Run `python reproduce.py check` in an unchanged checkout. It checks [data digests](../CHECKSUMS.sha256), the run manifest, class predictions and paired counts on both test sets. The optional checkpoint ZIP is checked separately. `python reproduce.py two-qudit-check` does the same for the two-qudit runs of Sec. IV. For retraining or recomputing tables, use a second checkout or a copy. The evaluation commands rewrite their summary files. Timings, compressed bytes and roundoff can differ on other machines. Keep Python assertions enabled.
 
 | Goal | Commands after installation | Inputs |
 |---|---|---|
 | Understand the derivative | `python reproduce.py demo` | NumPy |
 | Redraw the paper figures and shot curve | `python reproduce.py figures` | NumPy, Matplotlib, tracked data |
-| Print Table I and the numbers of Sec. V | `python reproduce.py two-qudit-check` | NumPy, tracked data |
+| Print Table I | `python scripts/readout_comparison.py` | Tracked data |
+| Print the numbers behind Sec. IV | `python reproduce.py two-qudit-check` | NumPy, tracked data |
 | Test the model and identities | `python reproduce.py test` and `python reproduce.py formulas` | Full environment |
 | Recover both decisions from trained operators | `python reproduce.py verify-trained` | Original image splits and all 90 checkpoints |
 | Rerun training | Commands below | Original image splits and CPU time |
@@ -108,13 +109,15 @@ The shared library returns simulated lowest eigenvectors. The same probability r
 
 ### Comparing training objectives and initialisations
 
-Run **python scripts/readout_comparison.py** offline to reproduce Table II. This combines the exact-probability energy runs of Figure 2 with the measurement classifier trained by automatic differentiation. The latter uses both test partitions in the reference checks. Differences are computed before rounding.
+Run **python scripts/readout_comparison.py** offline to reproduce Table I. This combines the exact-probability energy runs of Figure 2 with the measurement classifier trained by automatic differentiation. The latter uses both test partitions in the reference checks. Differences are computed before rounding.
 
-After restoring the reference checkpoints and preparing the data, run **python scripts/minima_d8.py**. Compare its standard output with [the archived summary](../results/minima_d8.csv) by dataset and seed. The rows use the first 400 labelled test images for each initialisation, adaptive Runge–Kutta integration, Newton refinement and the curvature check used for Figure 5. The additional 200 random starts for Fashion-MNIST seed 1 check for a minimum missed by the labelled starts. A blank random count means that control was omitted for that row.
+After restoring the reference checkpoints and preparing the data, run **python scripts/minima_d8.py**. Compare its standard output with [the archived summary](../results/minima_d8.csv) by dataset and seed. The rows use the first 400 labelled test images for each initialisation, adaptive Runge–Kutta integration, Newton refinement and the curvature check used for Figure 5. The additional 200 random starts for Fashion-MNIST seed 1 check for a minimum missed by the labelled starts. A blank random count means that control was omitted for that row. The minimum of the digit 1 found with seed 0 is absent for the other two seeds.
+
+The descent of Sec. III C is integrated in double precision until the gradient norm falls below 10⁻⁶ and the largest eigenvalue of the matrix χ of Eq. (B9) is below one, and the minimum is then refined by Newton iteration. Two endpoints count as the same minimum if their distance is below 10⁻⁴√N, where N is the number of entries of the joint vector. The random starts have independent Gaussian pixel values with the means and standard deviations of the test subset and standard normal entries of the class vector.
 
 ## Two coupled qudits
 
-The code of Sec. V and Appendix C is in [experiments/two_qudits](../experiments/two_qudits/README.md). It uses NumPy and SciPy for the ground states and the analytical gradient, and Optax for Adam. All runs are in double precision on CPUs.
+The code of Sec. IV is in [experiments/two_qudits](../experiments/two_qudits/README.md). It uses NumPy and SciPy for the ground states and the analytical gradient, and Optax for Adam. All runs are in double precision on CPUs.
 
 ```bash
 python reproduce.py two-qudit-check
@@ -127,11 +130,11 @@ python reproduce.py two-qudit-halves
 python reproduce.py two-qudit-pairs
 ```
 
-The first command is offline. It recounts all 71 runs from the stored labels and predictions, compares them with the two summary tables and with the plotted values of Figure 6, and prints Table I, the differences between the models with their standard errors, the accuracies of Sec. V C and the mean entanglement entropies next to the values of the paper. The next four commands need no images either. They compare the analytical gradient with finite differences, rebuild the gradient from the outcome probabilities of local measurements, and compute the largest balanced accuracy of a sum of two single-qudit scores. Their outputs for the paper are stored as logs in `experiments/two_qudits/stored/`. The last three commands need the image data. The two runner commands train every run of the [job lists](../experiments/two_qudits/jobs/README.md) whose model file is missing, and then rewrite the compact records and the tables. Use `--processes N` on Linux to compute the ground states in N worker processes. The results do not depend on N.
+The first command is offline. It recounts all 71 runs from the stored labels and predictions, compares them with the two summary tables and with the plotted pair accuracies, and prints the accuracies for the divided images, the differences between the models with their standard errors, the accuracies for the pairs and the mean entanglement entropies next to the archived reference values. The next four commands need no images either. They compare the analytical gradient with finite differences, rebuild the gradient from the outcome probabilities of local measurements, and compute the largest balanced accuracy of a sum of two single-qudit scores. Their archived outputs are stored as logs in `experiments/two_qudits/stored/`. The last three commands need the image data. The two runner commands train every run of the [job lists](../experiments/two_qudits/jobs/README.md) whose model file is missing, and then rewrite the compact records and the tables. Use `--processes N` on Linux to compute the ground states in N worker processes. The results do not depend on N.
 
 ### Protocol
 
-The protocol is that of Appendix B 1 and C 4: the first 20,000 training images, class-vector scale 2, 4,000 Adam updates, minibatches of 250, initial learning rate 0.003 with cosine decay to a factor of 0.05, initial probability scale 1 and the energy loss. Each operator starts as in Appendix B with the scale ς/√d, where d is the number of levels of one qudit. For the divided images ς is the standard deviation of the entries of all training vectors (image and class vector). For the pairs it is the standard deviation over image A, image B and the class vector, where every training image enters once as A and once as B.
+The protocol is that of Appendix C 1 of the paper: the first 20,000 training images, class-vector scale 2, 4,000 Adam updates, minibatches of 250, initial learning rate 0.003 with cosine decay to a factor of 0.05, initial probability scale 1 and the energy loss. The initial Gell-Mann coefficients are independent Gaussian random numbers with standard deviation ς/√(2d), and ς/d for the identity, where d is the number of levels of one qudit. For the divided images ς is the standard deviation of the entries of all training vectors (image and class vector). For the pairs it is the standard deviation over image A, image B and the class vector, where every training image enters once as A and once as B.
 
 | Random numbers | Generator |
 |---|---|
@@ -139,15 +142,15 @@ The protocol is that of Appendix B 1 and C 4: the first 20,000 training images, 
 | Minibatches | `numpy.random.default_rng([seed, 777])`: 250 distinct images for the divided images, 250 pairs drawn anew for the pairs |
 | Test pairs | `numpy.random.default_rng([2026, 12, 23, 1])` for same or different, on MNIST and on Fashion-MNIST, and `numpy.random.default_rng([2026, 12, 23, 2])` for the sum modulo ten. The lists of 10,000 pairs of test images are stored. |
 
-For the divided images the left half of an image is columns 0 to 13 and the right half columns 14 to 27. The model `single` is one qudit with the whole image, trained with these generators. Its accuracies in the first row of Table I therefore differ slightly from Table II, which uses the runs of Figure 2. For the pairs, half of each minibatch and of the test list are pairs of the same class. For these the class is uniform and the two images are distinct. For the other half the ordered pair of unequal classes is uniform. The model with the two-body class operators starts with the single-qudit class operators in the full square of Eq. (43), i.e., at the induced coupling. The option `induced@y4` multiplies the initial class operators by four. It is outside the protocol and is used for one control in Sec. V C. The job lists also contain controls that the paper does not quote.
+For the divided images the left half of an image is columns 0 to 13 and the right half columns 14 to 27. The model `single` is one qudit with the whole image, trained with these generators. Its accuracies therefore differ slightly from Table I of the paper, which uses the runs of Figure 2. For the pairs, half of each minibatch and of the test list are pairs of the same class. For these the class is uniform and the two images are distinct. For the other half the ordered pair of unequal classes is uniform. The model with the two-body class operators starts with the single-qudit class operators in the full square of Eq. (27), i.e., at the induced coupling. The option `induced@y4` multiplies the initial class operators by four. It is outside the protocol and is used for one control in Sec. IV B. The job lists also contain controls that the paper does not mention.
 
-On the pair task the accuracies are balanced accuracies. The test lists of the two-label tasks hold 5,000 pairs of each label. In the list of the sum task the ten labels occur between 954 and 1,062 times, so the balanced accuracies of 10.2% and 86.7% in the paper differ from the plain accuracies of 10.62% and 86.68%.
+On the pair task the accuracies are balanced accuracies. The test lists of the two-label tasks hold 5,000 pairs of each label. In the list of the sum task the ten labels occur between 954 and 1,062 times, so the balanced accuracies of 10.2% and 86.7% differ from the plain accuracies of 10.62% and 86.68%.
 
 ### Stored records
 
 - `experiments/two_qudits/stored/halves/` and `stored/pairs/` hold one file per run with the settings, the loss before each update (`loss_history`), the test labels (`labels`), both predictions (`pred_energy`, `pred_measurement`), the mean entanglement entropies for the true label, the other labels and the class-free state, and the smallest gap between the two lowest scores of a test item.
 - `stored/test_pairs_same.npz`, `test_pairs_fsame.npz` and `test_pairs_sum.npz` hold the indices of the two test images of each pair, their classes and the label.
-- `stored/summary_halves.csv` and `stored/summary_pairs.csv` list every run. `stored/fig6_pairs_values.csv` has the means and sample standard deviations plotted in Figure 6.
+- `stored/summary_halves.csv` and `stored/summary_pairs.csv` list every run. `stored/fig6_pairs_values.csv` has the means and sample standard deviations of the supplementary pair plot.
 - `stored/ceiling.log`, `gradient_check_halves.log`, `gradient_check_pairs.log` and `check_measured_gradient.log` are the outputs of the four check programs.
 
 Measured training times on the CPUs of the paper ranged from about 100 s for a pair model at four levels to about 50 minutes for a model of the divided images at eight levels. The summary tables give the time of each run.

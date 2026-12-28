@@ -1,4 +1,4 @@
-"""Collect the arrays used in the four panels of Figure 5.
+"""Collect the arrays used in Figure 5, and four energy traces which are not drawn in the paper.
 
 Each condition contains one joint descent per labelled test example and a
 separate random-start control. Only the test-start clusters enter the plot.

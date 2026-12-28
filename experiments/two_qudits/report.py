@@ -1,10 +1,10 @@
-"""Numbers of Sec. V of the paper from the compact stored results: Table I, the differences between models with
-their standard errors, the values of Fig. 6, the Fashion-MNIST pairs, the sum task and the mean entropies.
+"""Numbers behind Sec. IV of the paper from the compact stored results: the accuracies for the divided images, the
+differences between models with their standard errors, the plotted pair accuracies, the Fashion-MNIST pairs, the sum task and the mean entropies.
 NumPy only, no images and no model files.
 
 usage: python experiments/two_qudits/report.py [--check] [--write]
   --check   recount every run from its stored predictions and compare with the summary tables, the test-pair
-            lists, the job lists, the values of Fig. 6 and the numbers printed in the paper; stop at a difference
+            lists, the job lists, the plotted pair accuracies and the archived reference numbers; stop at a difference
   --write   rewrite stored/summary_halves.csv, stored/summary_pairs.csv and stored/fig6_pairs_values.csv
 
 Accuracies of the pair tasks are balanced accuracies (mean of the accuracies on each label). For the tasks with
@@ -24,21 +24,21 @@ NAMES = {"single": "one qudit", "uncoupled": "uncoupled", "induced": "induced co
          "explicit": "explicit coupling", "twobody_class": "two-body class operators"}
 SEEDS = (0, 1, 2)
 
-# Values printed in the paper (Sec. V, Table I, Appendix C 4), used by --check.
-PAPER_TABLE = {  # (d, model): (energy, measurement), per cent; None where the table has no entry
+# Archived reference values, used by --check. The paper describes these results in words (Sec. IV).
+REFERENCE_TABLE = {  # (d, model): (energy, measurement), per cent; None where the table has no entry
     (6, "single"): ("95.41", None), (8, "single"): ("96.34", None),
     (6, "uncoupled"): ("96.24", "94.40"), (8, "uncoupled"): ("96.71", "95.17"),
     (6, "induced"): ("96.14", "94.92"), (8, "induced"): ("97.04", "96.09"),
     (6, "explicit"): ("96.43", "95.17"), (8, "explicit"): ("96.83", "95.83"),
     (6, "twobody_class"): ("96.62", "95.17"), (8, "twobody_class"): ("97.07", "96.54"),
 }
-PAPER_DIFFERENCES = {  # (model, reference, readout): (mean, standard error), percentage points at d = 8
+REFERENCE_DIFFERENCES = {  # (model, reference, readout): (mean, standard error), percentage points at d = 8
     ("uncoupled", "single", "energy"): ("0.37", "0.13"), ("explicit", "uncoupled", "energy"): ("0.12", "0.07"),
     ("twobody_class", "uncoupled", "energy"): ("0.37", "0.09"),
     ("explicit", "uncoupled", "measurement"): ("0.67", "0.12"),
     ("twobody_class", "uncoupled", "measurement"): ("1.37", "0.14"),
 }
-PAPER_PAIRS = {  # (task, d, model): (mean, sample standard deviation) of the energy readout, per cent
+REFERENCE_PAIRS = {  # (task, d, model): (mean, sample standard deviation) of the energy readout, per cent
     ("same", 4, "uncoupled"): ("50.20", "0.50"), ("same", 6, "uncoupled"): ("49.91", "0.30"),
     ("same", 4, "explicit"): ("90.88", "0.52"), ("same", 6, "explicit"): ("94.01", "0.12"),
     ("same", 4, "twobody_class"): ("93.34", "0.08"), ("same", 6, "twobody_class"): ("95.54", "0.06"),
@@ -49,18 +49,18 @@ PAPER_PAIRS = {  # (task, d, model): (mean, sample standard deviation) of the en
     ("fsame", 6, "twobody_class"): ("91.5", None),
     ("sum", 4, "uncoupled"): ("10.2", None), ("sum", 4, "twobody_class"): ("86.7", None),
 }
-PAPER_ENTROPY = {"explicit": ("0.33", "0.38"), "twobody_class": ("0.07", "0.12")}  # true label, other label; d = 6
-PAPER_COEFFICIENTS = {(6, "uncoupled"): 28944, (6, "single"): 28584, (36, "single"): 1029024}
+REFERENCE_ENTROPY = {"explicit": ("0.33", "0.38"), "twobody_class": ("0.07", "0.12")}  # true label, other label; d = 6
+REFERENCE_COEFFICIENTS = {(6, "uncoupled"): 28944, (6, "single"): 28584, (36, "single"): 1029024}
 
 failures = []
 
 
-def compare(what, found, paper):
-    """Print one line and remember a disagreement with the paper."""
-    ok = paper is None or found == paper
-    print(f"    {what:58s} {found:>8s}" + ("" if paper is None else f"   paper {paper:>6s}   {'agrees' if ok else 'DIFFERS'}"))
+def compare(what, found, reference):
+    """Print one line and remember a disagreement with the reference value."""
+    ok = reference is None or found == reference
+    print(f"    {what:58s} {found:>8s}" + ("" if reference is None else f"   reference {reference:>6s}   {'agrees' if ok else 'DIFFERS'}"))
     if not ok:
-        failures.append((what, found, paper))
+        failures.append((what, found, reference))
 
 
 def digits(x, like):
@@ -73,10 +73,10 @@ def sem(x):
 
 
 def halves_table(runs, acc):
-    print("Table I. Test accuracy (%) on MNIST, left and right half of each image on separate qudits;")
+    print("Divided images (Sec. IV C). Test accuracy (%) on MNIST, left and right half of each image on separate qudits;")
     print("energy readout and, second, measurement readout.")
     val = {}
-    for (d, model), (pe, pm) in PAPER_TABLE.items():
+    for (d, model), (pe, pm) in REFERENCE_TABLE.items():
         seeds = [s for s in SEEDS if ("mnist", d, model, s) in runs]
         seeds = seeds if (d == 8 and model != "induced") else seeds[:1]
         v = np.array([[100 * acc["mnist", d, model, s]["acc_" + ro] for s in seeds] for ro in ("energy", "measurement")])
@@ -87,7 +87,7 @@ def halves_table(runs, acc):
             compare(f"d = {d}, {NAMES[model]}, measurement", digits(v[1].mean(), pm), pm)
     print("Differences at d = 8 (percentage points): mean and standard error of the mean of the differences")
     print("between runs with the same initialisation.")
-    for (a, b, ro), (pm, ps) in PAPER_DIFFERENCES.items():
+    for (a, b, ro), (pm, ps) in REFERENCE_DIFFERENCES.items():
         i = ("energy", "measurement").index(ro)
         diff = val[8, a][i] - val[8, b][i]
         compare(f"{NAMES[a]} - {NAMES[b]}, {ro}: mean", digits(diff.mean(), pm), pm)
@@ -96,7 +96,7 @@ def halves_table(runs, acc):
     compare("d = 6, uncoupled - one qudit, energy (one initialisation)", f"{diff6:.1f}", "0.8")
     compare("one qudit of 36 levels, energy", f"{100 * acc['mnist', 36, 'single', 0]['acc_energy']:.2f}", "97.42")
     print("Coefficients of the operators (all trained parameters except ln gamma).")
-    for (d, model), n in PAPER_COEFFICIENTS.items():
+    for (d, model), n in REFERENCE_COEFFICIENTS.items():
         compare(f"d = {d}, {NAMES[model]}", str(runs["mnist", d, model, 0]["n_parameters"] - 1), str(n))
 
 
@@ -115,9 +115,9 @@ def fig6_rows(runs, acc):
 
 
 def pairs_numbers(runs, acc):
-    print("Sec. V C and Fig. 6. Balanced test accuracy (%), energy readout: mean and sample standard deviation")
+    print("Sec. IV B. Balanced test accuracy (%), energy readout: mean and sample standard deviation")
     print("over the initialisations.")
-    for (task, d, model), (pm, ps) in PAPER_PAIRS.items():
+    for (task, d, model), (pm, ps) in REFERENCE_PAIRS.items():
         seeds = [s for s in SEEDS if (task, d, model, s) in runs]
         v = np.array([100 * acc[task, d, model, s]["bal_energy"] for s in seeds])
         label = f"{task}, d = {d}, {model} ({len(seeds)})"
@@ -150,7 +150,7 @@ def pairs_numbers(runs, acc):
 
 def entropies(halves, pairs):
     print("Mean entanglement entropy (nats) at d = 6, task same, over the test pairs and three initialisations.")
-    for model, (pt, po) in PAPER_ENTROPY.items():
+    for model, (pt, po) in REFERENCE_ENTROPY.items():
         t = np.mean([pairs["same", 6, model, s]["entropy_true"] for s in SEEDS])
         o = np.mean([pairs["same", 6, model, s]["entropy_other"] for s in SEEDS])
         compare(f"{NAMES[model]}: true label", f"{t:.2f}", pt)
@@ -216,7 +216,7 @@ def main(check, write):
     for name, (head, rows) in tables.items():
         assert table_file(stored.STORED / name) == [[str(c) for c in row] for row in [head] + rows], name
     print(f"    {len(runs['halves'])} + {len(runs['pairs'])} runs of the job lists recounted; they agree with the summary "
-          "tables and with the values of Fig. 6")
+          "tables and with the plotted pair accuracies")
     for task in ("same", "fsame", "sum"):
         with np.load(stored.STORED / f"test_pairs_{task}.npz") as tp:
             lab, a, b = tp["labels"], tp["digit_A"], tp["digit_B"]
@@ -243,12 +243,12 @@ def main(check, write):
     print("    ceiling.log: largest balanced accuracy of additive scores 0.75 for 2 to 10 classes")
     worst = [float((stored.STORED / f"gradient_check_{r}.log").read_text().split()[-1]) for r in stored.ROUTES]
     assert max(worst) < 4e-9
-    print(f"    gradient_check logs: largest |analytic - finite difference| {worst[0]:.1e} and {worst[1]:.1e} (paper: within 4e-9)")
+    print(f"    gradient_check logs: largest |analytic - finite difference| {worst[0]:.1e} and {worst[1]:.1e} (limit 4e-9)")
     if failures:
         for f in failures:
-            print("DIFFERS FROM THE PAPER:", *f)
+            print("DIFFERS FROM THE REFERENCE:", *f)
         raise SystemExit(1)
-    print("All numbers agree with the paper.")
+    print("All numbers agree with the reference values.")
 
 
 if __name__ == "__main__":

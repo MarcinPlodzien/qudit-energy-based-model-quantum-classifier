@@ -1,5 +1,5 @@
 """Numerical routines of the companion notebook to
-M. Plodzien, "Energy-based quantum classifier with qudits".
+M. Plodzien, "Energy-based quantum machine learning model for classification with qudits".
 
 NumPy only. The routines are written independently of the research code of the paper, so that agreement with the
 stored results of the paper tests both. Conventions follow the paper: the joint vector z = (x, y) has the L^2 pixels

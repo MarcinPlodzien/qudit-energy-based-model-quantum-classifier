@@ -28,7 +28,7 @@ SETS = ("mnist", "fashion")
 TASKS = {
     "check": "Check file digests, predictions, paired outcomes, gradients and plotted values.",
     "demo": "Reconstruct a gradient from probabilities on a tiny synthetic classifier.",
-    "figures": "Rebuild the six paper figures and the supplementary plot in build/figures.",
+    "figures": "Rebuild the five paper figures and the supplementary plot in build/figures.",
     "test": "Run the physics and protocol tests.",
     "data": "Download and prepare MNIST and Fashion-MNIST.",
     "reference": "Train the original 40 reference classifiers and check the full test sets.",
@@ -40,7 +40,7 @@ TASKS = {
     "fixed-batch": "Resample the gradient at two fixed reference models.",
     "formulas": "Compare the printed identities and derivatives with the JAX implementation.",
     "verify-trained": "Recompute summary tables and figures from local checkpoints.",
-    "two-qudit-check": "Recount the two-qudit runs and print Table I and the numbers of Sec. V.",
+    "two-qudit-check": "Recount the two-qudit runs and print the numbers behind Sec. IV.",
     "two-qudit-halves": "Train the missing two-qudit models for images divided between the qudits.",
     "two-qudit-pairs": "Train the missing two-qudit models for pairs of images.",
 }

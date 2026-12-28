@@ -7,11 +7,11 @@ def code(s): cells.append(nbf.v4.new_code_cell(s.strip("\n")))
 
 # =============================================================================
 md(r"""
-# Energy-based quantum classifier with qudits: analytics and numerics
+# Energy-based quantum machine learning model for classification with qudits: analytics and numerics
 
-Companion notebook to M. Płodzień, *Energy-based quantum classifier with qudits*.
+Companion notebook to M. Płodzień, *Energy-based quantum machine learning model for classification with qudits*.
 
-The sections follow the order of the paper. Each analytical result is derived in the text, its identities are verified with SymPy, exactly or at random points with 30-digit precision, and it is compared with an independent numerical evaluation, usually a dense diagonalisation or a finite difference. A failed identity stops the notebook. The numerical routines are collected in `qudit_ebm.py`, which shares no code with the research code of the paper. Equations are numbered by section, so Eq. (7.3) is the third equation of Sec. 7. Sections 1–13 treat the classifier with a single qudit, Secs. 14–16 two qudits and larger registers, and Secs. 17 and 18 are numerical demonstrations with a single qudit. The correspondence with the equation numbers of the paper is given at the start of every section.
+The sections follow the order of the paper. Sections 1–3, 11 and 16, as well as the derivatives of Sec. 14, contain background and derivations that the paper leaves out. Each analytical result is derived in the text, its identities are verified with SymPy, exactly or at random points with 30-digit precision, and it is compared with an independent numerical evaluation, usually a dense diagonalisation or a finite difference. A failed identity stops the notebook. The numerical routines are collected in `qudit_ebm.py`, which shares no code with the research code of the paper. Equations are numbered by section, so Eq. (7.3) is the third equation of Sec. 7. Sections 1–13 treat the classifier with a single qudit, Secs. 14–16 two qudits and larger registers, and Secs. 17 and 18 are numerical demonstrations with a single qudit. The correspondence with the sections and equations of the paper is given at the start of every section.
 
 **Contents**
 1. Associative memory in a Hopfield network
@@ -109,7 +109,7 @@ anti = lambda A, B: A * B + B * A
 md(r"""
 ## 1. Associative memory in a Hopfield network
 
-*Paper: Sec. II A, Eqs. (1) and (2).*
+*Paper: not derived there. Background for the minima of the energy in Sec. III C.*
 
 A Hopfield network consists of $N_{\rm s}$ Ising spins $s_p=\pm1$ with symmetric couplings $J_{pq}=J_{qp}$ and the energy [1, 2]
 $$E(\mathbf s)=-\frac12\sum_{p=1}^{N_{\rm s}}\sum_{q\neq p}J_{pq}\,s_ps_q. \tag{1.1}$$
@@ -181,7 +181,7 @@ plt.show()
 md(r"""
 ## 2. Classification with a Boltzmann machine
 
-*Paper: Sec. II B, Eqs. (3)–(5).*
+*Paper: not derived there. Background for the energy-based classifiers mentioned in Sec. I.*
 
 In classification the input is held fixed and the possible labels are compared. A model with hidden units assigns an energy $E(\mathbf x,\mathbf y,\mathbf h)$ to an input $\mathbf x$, a class vector $\mathbf y$ and a configuration $\mathbf h$ of the hidden units. Summing the Boltzmann weights over $\mathbf h$ gives the joint probability of the visible variables [4, 5],
 $$p(\mathbf x,\mathbf y)=\frac1{\mathcal Z}\sum_{\mathbf h}e^{-\beta E(\mathbf x,\mathbf y,\mathbf h)}=\frac{e^{-\beta F(\mathbf x,\mathbf y)}}{\mathcal Z},\qquad F(\mathbf x,\mathbf y)=-\beta^{-1}\ln\sum_{\mathbf h}e^{-\beta E(\mathbf x,\mathbf y,\mathbf h)} . \tag{2.1}$$
@@ -240,7 +240,7 @@ for k in range(K_):
 md(r"""
 ## 3. Quantum Boltzmann machines
 
-*Paper: Sec. II C, Eqs. (6), (7) (the two displayed equations of that subsection).*
+*Paper: not derived there. Background for the comparison with quantum Boltzmann machines in Sec. I.*
 
 In a quantum Boltzmann machine the output and hidden units are qubits, and their Hamiltonian can contain noncommuting terms [7, 8]. A classical input $\mathbf x$ can set the longitudinal fields of a transverse-field Ising model,
 $$\hat H_{\mathbf x}=-\sum_{a<b}J_{ab}\,\hat\sigma^z_a\hat\sigma^z_b-\sum_a\big[h_a(\mathbf x)\,\hat\sigma^z_a+\Gamma_a\hat\sigma^x_a\big]. \tag{3.1}$$
@@ -304,7 +304,7 @@ In these models a label identifies a subspace of the output qubits. In the class
 md(r"""
 ## 4. Hermitian operators on a qudit and the displacement Hamiltonian
 
-*Paper: Sec. III A and III B, Eqs. (8)–(11).*
+*Paper: Secs. II A and II B, Eqs. (1b), (3)–(5).*
 
 The qudit has the Hilbert space $\mathcal H=\mathbb C^d$ with orthonormal basis $|\ell\rangle$, $\ell=0,\dots,d-1$. Hermitian operators on it are expanded in the identity $\hat\Lambda_0=\mathbb 1$ and the $d^2-1$ generalised Gell-Mann matrices [9, 10]. For every pair of levels $i<j$ there is a symmetric and an antisymmetric matrix,
 $$\hat\Lambda^{\rm s}_{ij}=|i\rangle\langle j|+|j\rangle\langle i|,\qquad\hat\Lambda^{\rm a}_{ij}=-i|i\rangle\langle j|+i|j\rangle\langle i|, \tag{4.1}$$
@@ -393,7 +393,7 @@ verify(sp.Matrix([(y_class[k].T * y_class[k])[0] - kappa ** 2 * (1 - 2 * f_sym[k
 md(r"""
 ## 5. Hamiltonians and energies of an image and a label
 
-*Paper: Sec. III C, Eqs. (12)–(17), and the class-field form, Eq. (31).*
+*Paper: Secs. II A and II C, Eqs. (1), (2), (6)–(8), the class-field form, Eq. (18). The free energy is treated only here.*
 
 Applying the displacement construction (4.6) to the class coordinates and adding the result to the image Hamiltonian gives the data Hamiltonian of an image and a class vector,
 $$\hat H_{\mathcal D}(\mathbf x,\mathbf y)=\frac12\sum_{i,j=1}^L\big(\hat X_{ij}-x_{ij}\mathbb 1\big)^2+\frac12\sum_{k'=1}^K\big(\hat Y_{k'}-y_{k'}\mathbb 1\big)^2=\frac12\sum_{a=1}^N\big(\hat Z_a-z_a\mathbb 1\big)^2 . \tag{5.1}$$
@@ -492,7 +492,7 @@ verify(sp.expand(Hq.trace() - 2 * c_q), "qubit: the two eigenvalues are c - |b| 
 md(r"""
 ## 6. Bound for commuting pixel and class operators
 
-*Paper: Sec. III C (last paragraph) and Appendix A 9, Eqs. (A51), (A52).*
+*Paper: Sec. II D and Appendix B 5, Eqs. (B12), (B13).*
 
 The energy readout (5.5) compares $K$ energies of a system with $d$ levels, and $K$ may exceed $d$. We now ask how many of the $K$ classes can actually be predicted. Assume that every pixel operator commutes with every class operator,
 $$[\hat X_{ij},\hat Y_{k'}]=0\qquad\text{for all }i,j\text{ and }k', \tag{6.1}$$
@@ -511,7 +511,7 @@ that is, $b_k\le b_l$. The same argument with $k$ and $l$ interchanged gives $b_
 
 **The bound.** The vectors $|\phi_k\rangle$, $k\in\mathcal S$, are mutually orthogonal vectors of $\mathbb C^d$, so
 $$|\mathcal S|\le d . \tag{6.5}$$
-No image of a class outside $\mathcal S$ is classified correctly. For $K>d$ classes with the same number of test images the accuracy is therefore at most $d/K$, and in general it is bounded by the total fraction of the $d$ most frequent classes. The ground states were not assumed to be nondegenerate. On the Fashion-MNIST test set, which has the same number of images in each of the ten classes, commuting pixel and class operators give at most $20\%$ for a qubit and $60\%$ for $d=6$, whereas the trained operators of the paper reach $77.95\%$ and $86.29\%$ (Table II of the paper). An accuracy above $d/K$ thus requires at least one pixel operator and one class operator that do not commute.
+No image of a class outside $\mathcal S$ is classified correctly. For $K>d$ classes with the same number of test images the accuracy is therefore at most $d/K$, and in general it is bounded by the total fraction of the $d$ most frequent classes. The ground states were not assumed to be nondegenerate. On the Fashion-MNIST test set, which has the same number of images in each of the ten classes, commuting pixel and class operators give at most $20\%$ for a qubit and $60\%$ for $d=6$, whereas the trained operators of the paper reach $77.95\%$ and $86.29\%$ (Table I of the paper). An accuracy above $d/K$ thus requires at least one pixel operator and one class operator that do not commute.
 
 The first cell below tests the bound for operators that are all diagonal in one basis, the simplest case of Eq. (6.1). The count is made first in exact rational arithmetic, where ties are resolved exactly, and then for random real operators.
 """)
@@ -547,7 +547,7 @@ for d in (2, 3, 4, 5):
     check(float(n_pred > d), f"diagonal operators, d = {d}, K = {K}, 20000 images: {n_pred} classes predicted, at most d, Eq. (6.5)", 0.5)
 for d_, K_b, table in ((2, 10, 77.95), (6, 10, 86.29)):
     assert sp.Rational(d_, K_b) * 100 < sp.Rational(str(table))
-    print(f"[exact]    d = {d_}, K = {K_b} balanced classes: bound d/K = {100 * d_ // K_b}% < {table}% of Table II of the paper")
+    print(f"[exact]    d = {d_}, K = {K_b} balanced classes: bound d/K = {100 * d_ // K_b}% < {table}% of Table I of the paper")
 """)
 
 md(r"""
@@ -633,7 +633,7 @@ for d in (2, 3):
 md(r"""
 ## 7. Training and the analytical gradient of the loss
 
-*Paper: Sec. III D and III D 1, Eqs. (18)–(25); Appendix A 3 and A 4, Eqs. (A17)–(A34).*
+*Paper: Sec. II E and II E 1, Eqs. (9)–(15); Appendix B 1, Eqs. (B1)–(B3).*
 
 Training turns the $K$ energies of an image into class probabilities, as in Eq. (2.2) with the free energy replaced by the ground-state energy,
 $$p(k\,|\,\mathbf x)=\frac{e^{-\gamma E_k(\mathbf x)}}{\sum_{k'=1}^Ke^{-\gamma E_{k'}(\mathbf x)}} . \tag{7.1}$$
@@ -726,7 +726,7 @@ check(abs(fd_g - g_lng), "derivative in ln gamma: Eq. (7.10) against finite diff
 md(r"""
 ## 8. Reconstruction of the ground-state projector from Born probabilities
 
-*Paper: Sec. III D 2, Eqs. (26)–(29); Appendix A 2, Eqs. (A2)–(A16).*
+*Paper: Sec. II E 2, Eq. (16); Appendix A, Eqs. (A1)–(A3).*
 
 For candidate $k$ we prepare copies of the ground state $|\psi_k\rangle$. Both the energy and its derivatives involve only the projector $\hat\Pi_k=|\psi_k\rangle\langle\psi_k|$, Eqs. (7.9) and (7.10), which we reconstruct from measurements in a fixed set of orthonormal bases. In a basis that contains $|u\rangle$, the outcome associated with $|u\rangle$ has the Born probability $|\langle u|\psi_k\rangle|^2=\mathrm{Tr}(\hat\Pi_k|u\rangle\langle u|)$.
 
@@ -787,7 +787,7 @@ for i in range(d):
 md(r"""
 **Grouping the pairs into bases.** The four outcomes (8.3) of one pair do not form a basis, but disjoint pairs can be measured together. When $d=2^n$, label each level by $n$ bits and denote bitwise addition modulo two by $\oplus$. For a nonzero mask $m$, pair every level $i$ with $i\oplus m$. The map $i\mapsto i\oplus m$ changes at least one bit and applying it twice restores $i$, so the $d$ levels fall into $d/2$ disjoint pairs. A prescribed pair $\{i,j\}$ occurs for exactly one mask, $m=i\oplus j$. At fixed phase the two signs give orthogonal vectors within a pair, and vectors of different pairs have disjoint support, so each mask and phase give one orthonormal basis. The $d-1$ masks with two phases each, together with the computational basis, give
 $$M=1+2(d-1)=2d-1\ \text{bases},\qquad M=15\ \text{at}\ d=8 , \tag{8.7}$$
-which cover all $\binom d2$ pairs. The same count holds for any even $d$, because the pairs of an even number of levels can always be arranged into $d-1$ rounds of disjoint pairs, as in a round-robin tournament (Appendix C 3 of the paper), which gives $11$ bases at $d=6$. The bit masks are one explicit arrangement for powers of two. For other even $d$ the routine `pair_bases` keeps the last level fixed and rotates the others, as in the schedule of a tournament.
+which cover all $\binom d2$ pairs. The same count holds for any even $d$, because the pairs of an even number of levels can always be arranged into $d-1$ rounds of disjoint pairs, as in a round-robin tournament (Appendix A of the paper), which gives $11$ bases at $d=6$. The bit masks are one explicit arrangement for powers of two. For other even $d$ the routine `pair_bases` keeps the last level fixed and rotates the others, as in the schedule of a tournament.
 """)
 
 code(r"""
@@ -842,7 +842,7 @@ plt.show()
 md(r"""
 ## 9. The measurement readout as the energy readout in a single state
 
-*Paper: Sec. III E, Eqs. (30)–(38); Appendix A 8, Eqs. (A49), (A50).*
+*Paper: Sec. II F, Eqs. (17)–(24); Appendix B 4, Eqs. (B10), (B11).*
 
 To compare the $K$ Hamiltonians of an image in a common state, set the class vector to its training mean, zero. The class-free Hamiltonian keeps the squares of the class operators,
 $$\hat H_\varnothing(\mathbf x)=\hat H_{\mathcal D}(\mathbf x,\mathbf 0)=\hat H_{\mathcal X}(\mathbf x)+\frac12\sum_{k'=1}^K\hat Y_{k'}^2 , \tag{9.1}$$
@@ -926,7 +926,7 @@ The second term requires the response of the ground state, derived next.
 md(r"""
 ## 10. Response of the ground state
 
-*Paper: Sec. III E, Eqs. (39), (40); Appendix A 6, Eqs. (A39)–(A42).*
+*Paper: Sec. II F; Appendix B 2, Eqs. (B4)–(B6).*
 
 Let $|\psi_0\rangle$ be a nondegenerate ground state of a differentiable Hamiltonian $\hat H(\theta)$ with excited eigenstates $|\psi_m\rangle$ and energies $E_m$. Differentiating $\hat H|\psi_0\rangle=E_0|\psi_0\rangle$ and collecting the derivatives of the state gives
 $$\big(\hat H-E_0\mathbb 1\big)|\partial_\theta\psi_0\rangle=-\big(\partial_\theta\hat H-\partial_\theta E_0\,\mathbb 1\big)|\psi_0\rangle . \tag{10.1}$$
@@ -974,7 +974,7 @@ where the last term is present only for class operators, with $c_a$ the weight o
 md(r"""
 ## 11. Effect of an update at fixed state
 
-*Paper: Appendix A 5, Eqs. (A35)–(A38).*
+*Paper: not derived there. A supplementary result.*
 
 To see what a gradient step does to one operator, hold $|\psi_k\rangle$ fixed and take a step of size $\eta>0$ along the negative gradient of the single class energy $E_k$. Write $\hat Q=\hat Q^{(k)}_a$, $\hat G=\hat G^{(k)}_a$ and $\langle\cdot\rangle$ for the expectation value in $|\psi_k\rangle$. By Eq. (7.6) each coefficient changes by $-\eta\,\mathrm{Tr}(\hat G\hat\Lambda_\mu)$, and Eq. (4.5) sums the changes to
 $$\delta\hat Z_a=-\eta\sum_{\mu=0}^{d^2-1}\mathrm{Tr}\big(\hat G\hat\Lambda_\mu\big)\hat\Lambda_\mu=-\eta\Big[2\hat G+\Big(1-\frac2d\Big)\mathrm{Tr}(\hat G)\,\mathbb 1\Big]. \tag{11.1}$$
@@ -1004,7 +1004,7 @@ for d in (2, 3, 4):
 md(r"""
 ## 12. The energy landscape in the joint vector
 
-*Paper: Sec. IV C, Eqs. (41), (42), and the remark on the shift of the prototypes; Appendix A 7, Eqs. (A43)–(A48).*
+*Paper: Sec. III C, Eqs. (25), (26); Appendix B 3, Eqs. (B7)–(B9). The shift of the prototypes is described only here.*
 
 In a Hopfield network the energy minima store patterns. To ask whether the trained classifier has common minima for images of one class, hold the operators fixed and let both the image and the continuous class vector vary. From Eq. (5.1), $\partial\hat H_{\mathcal D}/\partial z_a=-(\hat Z_a-z_a\mathbb 1)$, and the Hellmann–Feynman theorem (7.4) gives
 $$\frac{\partial E}{\partial z_a}=z_a-\bar z_a(\mathbf z),\qquad\bar z_a(\mathbf z)=\langle\psi_0(\mathbf z)|\hat Z_a|\psi_0(\mathbf z)\rangle . \tag{12.1}$$
@@ -1148,7 +1148,7 @@ check(abs(E_of(z_end) - qe.ground(qe.hamiltonian(Z_shift, z_end + shift_z))[0]),
 md(r"""
 ## 13. Counting coefficients, bases and state preparations
 
-*Paper: Sec. III B, III D 2 and Appendix B, Eq. (B1).*
+*Paper: Secs. II B and II E 2; Appendix C 1, Eq. (C1).*
 
 The operators are specified by $(L^2+K)\,d^2$ real coefficients, and training adds $\ln\gamma$. For images of $28\times28$ pixels in ten classes this is $794$ coefficient vectors, and at $d=8$
 $$(784+10)\times64=50\,816\ \text{coefficients}. \tag{13.1}$$
@@ -1172,7 +1172,7 @@ assert (Lside ** 2 + Kc) * dd ** 2 == 50816 and T_ * B_ * Kc * M_b * 10 == 1_500
 md(r"""
 ## 14. Two coupled qudits: Hamiltonians and derivatives of the energy
 
-*Paper: Sec. V A, Eqs. (43)–(45), and the numbers of coefficients of Sec. V B; Appendix C 1, Eqs. (C1)–(C3).*
+*Paper: Sec. IV A, Eqs. (27)–(29). The derivatives and the numbers of coefficients are given only here.*
 
 Up to this point one qudit carried the whole image and the candidate label. We now take two qudits of $d$ levels each, with the Hilbert space $\mathcal H\otimes\mathcal H$ of dimension $d^2$. Each qudit receives its own part of the input, $\mathbf x^{(1)}$ and $\mathbf x^{(2)}$ with entries $x^{(q)}_p$, $p=1,\dots,N_q$, and the label is shared. Every entry is represented by a pixel operator on its own qudit, $\hat X^{(1)}_p=\hat M^{(1)}_p\otimes\mathbb 1$ and $\hat X^{(2)}_p=\mathbb 1\otimes\hat M^{(2)}_p$, with Hermitian $d\times d$ matrices $\hat M^{(q)}_p=\sum_\mu w^{(q)}_{p,\mu}\hat\Lambda_\mu$ expanded as in Eq. (4.9). The Hamiltonian has the form of Eq. (5.1),
 $$\hat H(\mathbf x^{(1)},\mathbf x^{(2)},\mathbf y)=\frac12\sum_{q=1}^2\sum_{p=1}^{N_q}\big(\hat X^{(q)}_p-x^{(q)}_p\mathbb 1\big)^2+\frac12\sum_{k'=1}^K\big(\hat Y_{k'}-y_{k'}\mathbb 1\big)^2 , \tag{14.1}$$
@@ -1192,7 +1192,7 @@ where $\hat h_1$ contains only $\mathbf x^{(1)}$ and $\hat h_2$ only $\mathbf x^
 $$\hat H_{\rm int}=\sum_{\mu,\nu=1}^{d^2-1}J_{\mu\nu}\,\hat\Lambda_\mu\otimes\hat\Lambda_\nu,\qquad\qquad\hat Y_{k'}=\sum_{\alpha,\beta=0}^{d^2-1}c_{k',\alpha\beta}\,\hat\Lambda_\alpha\otimes\hat\Lambda_\beta . \tag{14.5}$$
 The first model, the explicit coupling, has $(d^2-1)^2$ trainable coefficients $J_{\mu\nu}$, which are zero at the start of the training. In the second, the two-body class operators, the entry $y_{k'}$ of the class vector multiplies a two-qudit operator in Eq. (14.1), so the interaction depends on the label that is tested.
 
-**Number of coefficients.** For an image of $784$ pixels divided into its two halves, each qudit has $392$ pixel operators and $K=10$ single-qudit class operators, so the uncoupled model and the induced coupling have $2\times(392+10)\,d^2$ coefficients, almost the same number as the $(784+10)\,d^2$ of one qudit of $d$ levels that receives the whole image. The explicit coupling adds $(d^2-1)^2$ coefficients, and the two-body class operators have $K\,d^4$ class coefficients in place of $2K\,d^2$. A single qudit of the total dimension $d^2$ has $(784+10)\,d^4$ coefficients. The first cell below evaluates these counts at $d=6$, the values quoted in Sec. V B of the paper, and verifies Eqs. (14.2) and (14.3) for symbolic operators at $d=2$.
+**Number of coefficients.** For an image of $784$ pixels divided into its two halves, each qudit has $392$ pixel operators and $K=10$ single-qudit class operators, so the uncoupled model and the induced coupling have $2\times(392+10)\,d^2$ coefficients, almost the same number as the $(784+10)\,d^2$ of one qudit of $d$ levels that receives the whole image. The explicit coupling adds $(d^2-1)^2$ coefficients, and the two-body class operators have $K\,d^4$ class coefficients in place of $2K\,d^2$. A single qudit of the total dimension $d^2$ has $(784+10)\,d^4$ coefficients. The first cell below evaluates these counts at $d=6$ and verifies Eqs. (14.2) and (14.3) for symbolic operators at $d=2$.
 """)
 
 code(r"""
@@ -1300,7 +1300,7 @@ assert entropy["uncoupled"] < 1e-10 and min(s_ for k_, s_ in entropy.items() if 
 md(r"""
 ## 15. Bound for separate qudits
 
-*Paper: Sec. V C, Eq. (46); Appendix C 2, Eqs. (C4), (C5).*
+*Paper: Sec. IV B, Eq. (30) and the argument below it.*
 
 Let the label state a relation between the two inputs. Image $A$ is presented to the first qudit and image $B$ to the second, and there are $K=2$ labels, "same class" and "different class". Half of the pairs are of each kind. For a pair of the kind "same" the class is drawn uniformly, for a pair of the kind "different" an ordered pair of unequal classes is drawn uniformly, and the images of these classes are then drawn independently.
 
@@ -1354,7 +1354,7 @@ md(r"""
 $$\mathcal L[\zeta]=\tfrac12\,\mathbb E_{\rm same}\big[-\ln\sigma(\zeta(A,B))\big]+\tfrac12\,\mathbb E_{\rm diff}\big[-\ln\sigma(-\zeta(A,B))\big]. \tag{15.5}$$
 Both terms are convex in $\zeta$, and $\zeta$ is linear in the values of $g$ and $h$, so a stationary point is a global minimum. Consider the derivative with respect to the value of $g$ at one image $A$. In both kinds of pairs the class of the first image is uniformly distributed, so $A$ is the first image of a pair of the kind "same" and of a pair of the kind "different" with the same probability. The derivatives of the two losses with respect to $\zeta$ are $-[1-\sigma(\zeta)]$ and $\sigma(\zeta)$, which at $\zeta=0$ are $-\frac12$ and $+\frac12$ and cancel. The same holds for $h$. Hence
 $$g+h=0\quad\text{is the minimum, with}\quad\mathcal L=\ln2 . \tag{15.6}$$
-The two losses are strictly convex and every pair of images occurs in one of the two kinds, so the minimum is reached only there. Training the uncoupled model on the energy loss thus leads to a classifier that does not distinguish the two labels, in agreement with the accuracy of $50\%$ that the paper reports for this model (Fig. 6 of the paper), below the bound (15.4). The cell below verifies the stationarity for symbolic functions of three classes, and minimises Eq. (15.5) numerically from a random start.
+The two losses are strictly convex and every pair of images occurs in one of the two kinds, so the minimum is reached only there. Training the uncoupled model on the energy loss thus leads to a classifier that does not distinguish the two labels, in agreement with the accuracy of $50\%$ that the paper reports for this model (Sec. IV B), below the bound (15.4). The cell below verifies the stationarity for symbolic functions of three classes, and minimises Eq. (15.5) numerically from a random start.
 """)
 
 code(r"""
@@ -1479,7 +1479,7 @@ print(f"training time {time.time() - t_start:.0f} s")
 md(r"""
 ## 16. Gradient for a register of several qudits from local measurements
 
-*Paper: Sec. V A (last paragraph); Appendix C 3, Eqs. (C6)–(C11).*
+*Paper: Sec. IV A (last paragraph). The derivation for a register is given only here.*
 
 The derivatives of Sec. 14 keep their form for any number of qudits. Consider a register of $Q$ qudits of $d$ levels, and write $\hat\Lambda^{(q)}_\mu$ for the matrix $\hat\Lambda_\mu$ acting on qudit $q$ and the identity on the others. The pixel operators act on one qudit, $\hat X^{(q)}_p=\sum_\mu w^{(q)}_{p,\mu}\hat\Lambda^{(q)}_\mu$, and the class operators are sums over the qudits, $\hat Y_{k'}=\sum_q\hat Y^{(q)}_{k'}$ with $\hat Y^{(q)}_{k'}=\sum_\mu v^{(q)}_{k',\mu}\hat\Lambda^{(q)}_\mu$. The Hamiltonian is Eq. (14.1) with the sum over all qudits. The square of the class term contains the products $\hat Y^{(q)}_{k'}\hat Y^{(q')}_{k'}$ for every pair of qudits, the induced coupling, and one can add the explicit interaction $\sum_{q<q'}\sum_{\mu,\nu\ge1}J^{(qq')}_{\mu\nu}\hat\Lambda^{(q)}_\mu\hat\Lambda^{(q')}_\nu$. Every term acts on at most two qudits.
 
@@ -1588,9 +1588,9 @@ register_check(Q=2, d=4, N_q=(3, 2), K=2, seed=17)
 md(r"""
 ## 17. A classifier trained from start to finish
 
-*Paper: Secs. III D, III E and IV, on a smaller data set.*
+*Paper: Secs. II E, II F and III, on a smaller data set.*
 
-This section runs the whole protocol on the 8×8 handwritten digits distributed with scikit-learn (1797 images, ten classes), with a qudit of `D_SMALL` levels. The ten classes exceed the four levels. The first 1300 images are used for training and the remaining 497 for testing. Intensities are divided by their maximum, 16, and the mean training image is subtracted. Each operator is initialised as $(P+P^{\rm T})/2+i(Q-Q^{\rm T})/2$ with independent Gaussian entries of standard deviation $\varsigma/\sqrt d$, where $\varsigma$ is the standard deviation of the entries of the joint training vectors, and $\gamma=1$, $\kappa=2$.
+This section runs the whole protocol on the 8×8 handwritten digits distributed with scikit-learn (1797 images, ten classes), with a qudit of `D_SMALL` levels. The ten classes exceed the four levels. The first 1300 images are used for training and the remaining 497 for testing. Intensities are divided by their maximum, 16, and the mean training image is subtracted. The initial coefficients are independent Gaussian random numbers with zero mean and standard deviation $\varsigma/\sqrt{2d}$ for the Gell-Mann matrices and $\varsigma/d$ for the identity, where $\varsigma$ is the standard deviation of the entries of the joint training vectors, and $\gamma=1$, $\kappa=2$.
 
 At every update the ground states of the $B\times K$ candidate Hamiltonians are obtained by diagonalisation, which simulates state preparation. Their Born probabilities in the $2d-1$ bases of Sec. 8 are then the only information passed on. The projectors are reconstructed with Eq. (8.5), and the loss and its gradient follow from Eqs. (7.8)–(7.10). The first cell checks this gradient against finite differences on the initial operators.
 """)
@@ -1605,6 +1605,7 @@ d, K, n_pix, kappa_n = D_SMALL, 10, 64, 2.0
 cv, f = qe.class_vectors(y_train, K, kappa_n)
 sigma = np.concatenate([x_train, cv[y_train]], axis=1).std()
 def initial_coefficients(seed):
+    # independent Gaussian coefficients, drawn as the coefficients of the Hermitian matrix (P + P^T)/2 + i (Q - Q^T)/2
     r = np.random.default_rng(seed)
     P = r.normal(size=(n_pix + K, d, d)) * sigma / np.sqrt(d); Q = r.normal(size=(n_pix + K, d, d)) * sigma / np.sqrt(d)
     return qe.coefficients((P + P.swapaxes(1, 2)) / 2 + 1j * (Q - Q.swapaxes(1, 2)) / 2)
@@ -1781,7 +1782,7 @@ print("title of each panel: class of the minimum (number of test images that rea
 md(r"""
 ## 18. The stored models of the paper
 
-*Paper: Sec. IV A, Fig. 2, and Appendix B 2, Table II at $d=8$.*
+*Paper: Sec. III A, Fig. 2, and Appendix C 2, Table I at $d=8$.*
 
 If the trained coefficients of the paper are available at `PAPER_DATA` and `PAPER_RUNS`, the last cell recomputes the test accuracies of both readouts at $d=8$ from the stored coefficients, with the routines of this notebook: the expansion (4.9), the Hamiltonians (5.3) and the readouts (5.5) and (9.4). The energy classifiers were trained from exact Born probabilities in double precision and the measurement classifiers by automatic differentiation in single precision. Without the files the cell reports that they are missing and the notebook ends normally.
 """)

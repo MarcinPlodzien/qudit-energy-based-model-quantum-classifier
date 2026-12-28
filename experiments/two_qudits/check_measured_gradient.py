@@ -2,7 +2,7 @@
 no sampling) against the analytic gradient from the state vector (core.loss_and_grad). Small random two-qudit
 models, d = 2, 3, 4, all five two-qudit models, random nonzero J. Then a finite-shot illustration at d = 4.
 Also prints the number of single-qudit bases and product settings for d = 2..8 (121 for d = 6 and 225 for
-d = 8). The output of the run of the paper is stored/check_measured_gradient.log.
+d = 8). The output of the archived run is stored/check_measured_gradient.log.
 
 usage: python experiments/two_qudits/check_measured_gradient.py"""
 import os

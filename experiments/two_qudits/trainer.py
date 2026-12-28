@@ -1,8 +1,8 @@
 """Shared parts of train_halves.py and train_pairs.py: CPU settings, the log, the Adam loop and the stored files.
 
 Import this module before NumPy: it limits BLAS to one thread and keeps JAX on the CPU. Protocol of the paper
-(Appendix B 1 and C 4): 4 000 Adam updates (Optax), minibatches of 250, cosine learning-rate schedule from 3e-3 to
-1.5e-4, ln gamma trainable from gamma = 1, energy loss with the analytic gradient of core.loss_and_grad.
+(Appendix C 1; the choices for two qudits are listed in docs/reproduction.md): 4 000 Adam updates (Optax),
+minibatches of 250, cosine learning-rate schedule from 3e-3 to 1.5e-4, ln gamma trainable from gamma = 1, energy loss with the analytic gradient of core.loss_and_grad.
 """
 
 import os

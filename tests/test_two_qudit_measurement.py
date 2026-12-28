@@ -1,5 +1,5 @@
 """experiments/two_qudits/measurement.py: local measurement bases, pair inversion on two qudits, gradient from correlators
-(paper: end of Sec. V A, Appendix C 1 and C 3), with exact probabilities and with finite shots."""
+(paper: end of Sec. IV A; companion notebook, Secs. 14 and 16), with exact probabilities and with finite shots."""
 import itertools
 
 import numpy as np
@@ -30,7 +30,7 @@ def test_bases_orthonormal_complete_right_count(d):
     # informational completeness: the d * M outcome projectors span all Hermitian d x d matrices
     proj = np.array([np.outer(u, u.conj()).reshape(-1) for b in bases for u in b])
     assert np.linalg.matrix_rank(np.concatenate([proj.real, proj.imag], axis=1), tol=1e-10) == d * d
-    # every Gell-Mann matrix is diagonal in one of the bases (Appendix C 3)
+    # every Gell-Mann matrix is diagonal in one of the bases (Appendix A)
     for L in ref.basis(d)[1:]:
         ok = False
         for b in bases:
@@ -120,8 +120,8 @@ def test_finite_shots_linear_estimator_unbiased_and_energy_from_it_unbiased():
 
 
 def test_settings_construction_for_prime_M():
-    """Appendix C 3: for prime M the M^2 settings a_q = (s + q t) mod M give every pair of bases on every pair of
-    qudits, for every Q <= M; and it fails for M = 15 (not prime), as the paper says."""
+    """Companion notebook, Sec. 16: for prime M the M^2 settings a_q = (s + q t) mod M give every pair of bases on every pair of
+    qudits, for every Q <= M; and it fails for M = 15 (not prime), as stated there."""
     def covers(M, Q):
         for q, r in itertools.combinations(range(Q), 2):
             seen = {((s + q * t) % M, (s + r * t) % M) for s in range(M) for t in range(M)}

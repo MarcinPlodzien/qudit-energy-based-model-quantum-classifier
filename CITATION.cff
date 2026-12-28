@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
 type: software
-title: "qudit-classifier: code and results of 'Energy-based quantum classifier with qudits'"
+title: "qudit-classifier: code and results of 'Energy-based quantum machine learning model for classification with qudits'"
 authors:
   - family-names: "Płodzień"
     given-names: "Marcin"
@@ -17,7 +17,7 @@ keywords:
   - JAX
 preferred-citation:
   type: article
-  title: "Energy-based quantum classifier with qudits"
+  title: "Energy-based quantum machine learning model for classification with qudits"
   authors:
     - family-names: "Płodzień"
       given-names: "Marcin"

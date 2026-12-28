@@ -7511,14 +7511,14 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca3f25fb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69a26d0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Energy-based-quantum-classifier-with-qudits:-analytics-and-numerics">Energy-based quantum classifier with qudits: analytics and numerics<a class="anchor-link" href="#Energy-based-quantum-classifier-with-qudits:-analytics-and-numerics">¶</a></h1><p>Companion notebook to M. Płodzień, <em>Energy-based quantum classifier with qudits</em>.</p>
-<p>The sections follow the order of the paper. Each analytical result is derived in the text, its identities are verified with SymPy, exactly or at random points with 30-digit precision, and it is compared with an independent numerical evaluation, usually a dense diagonalisation or a finite difference. A failed identity stops the notebook. The numerical routines are collected in <code>qudit_ebm.py</code>, which shares no code with the research code of the paper. Equations are numbered by section, so Eq. (7.3) is the third equation of Sec. 7. Sections 1–13 treat the classifier with a single qudit, Secs. 14–16 two qudits and larger registers, and Secs. 17 and 18 are numerical demonstrations with a single qudit. The correspondence with the equation numbers of the paper is given at the start of every section.</p>
+<h1 id="Energy-based-quantum-machine-learning-model-for-classification-with-qudits:-analytics-and-numerics">Energy-based quantum machine learning model for classification with qudits: analytics and numerics<a class="anchor-link" href="#Energy-based-quantum-machine-learning-model-for-classification-with-qudits:-analytics-and-numerics">¶</a></h1><p>Companion notebook to M. Płodzień, <em>Energy-based quantum machine learning model for classification with qudits</em>.</p>
+<p>The sections follow the order of the paper. Sections 1–3, 11 and 16, as well as the derivatives of Sec. 14, contain background and derivations that the paper leaves out. Each analytical result is derived in the text, its identities are verified with SymPy, exactly or at random points with 30-digit precision, and it is compared with an independent numerical evaluation, usually a dense diagonalisation or a finite difference. A failed identity stops the notebook. The numerical routines are collected in <code>qudit_ebm.py</code>, which shares no code with the research code of the paper. Equations are numbered by section, so Eq. (7.3) is the third equation of Sec. 7. Sections 1–13 treat the classifier with a single qudit, Secs. 14–16 two qudits and larger registers, and Secs. 17 and 18 are numerical demonstrations with a single qudit. The correspondence with the sections and equations of the paper is given at the start of every section.</p>
 <p><strong>Contents</strong></p>
 <ol>
 <li>Associative memory in a Hopfield network</li>
@@ -7544,7 +7544,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=289fc35c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=025ee41f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7624,13 +7624,13 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ccdc210">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b8fb8b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Associative-memory-in-a-Hopfield-network">1. Associative memory in a Hopfield network<a class="anchor-link" href="#1.-Associative-memory-in-a-Hopfield-network">¶</a></h2><p><em>Paper: Sec. II A, Eqs. (1) and (2).</em></p>
+<h2 id="1.-Associative-memory-in-a-Hopfield-network">1. Associative memory in a Hopfield network<a class="anchor-link" href="#1.-Associative-memory-in-a-Hopfield-network">¶</a></h2><p><em>Paper: not derived there. Background for the minima of the energy in Sec. III C.</em></p>
 <p>A Hopfield network consists of $N_{\rm s}$ Ising spins $s_p=\pm1$ with symmetric couplings $J_{pq}=J_{qp}$ and the energy [1, 2]
 $$E(\mathbf s)=-\frac12\sum_{p=1}^{N_{\rm s}}\sum_{q\neq p}J_{pq}\,s_ps_q. \tag{1.1}$$
 The field that the other spins exert on spin $p$ is
@@ -7641,7 +7641,7 @@ At zero temperature one spin at a time aligns with its field, $s_p\to\mathrm{sgn
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b44a65c5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=549d4ea6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7682,7 +7682,7 @@ At zero temperature one spin at a time aligns with its field, $s_p\to\mathrm{sgn
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=48abc767">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3db3607">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7696,7 +7696,7 @@ The first term has the sign of the stored spin. The second is the crosstalk with
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d87e3a0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69c839f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7733,7 +7733,7 @@ The first term has the sign of the stored spin. The second is the crosstalk with
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed6ec621">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65f6fba2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7788,13 +7788,13 @@ overlap with the stored pattern: 0.50 before, 1.00 after 800 updates
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=607e3be5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86f2c817">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Classification-with-a-Boltzmann-machine">2. Classification with a Boltzmann machine<a class="anchor-link" href="#2.-Classification-with-a-Boltzmann-machine">¶</a></h2><p><em>Paper: Sec. II B, Eqs. (3)–(5).</em></p>
+<h2 id="2.-Classification-with-a-Boltzmann-machine">2. Classification with a Boltzmann machine<a class="anchor-link" href="#2.-Classification-with-a-Boltzmann-machine">¶</a></h2><p><em>Paper: not derived there. Background for the energy-based classifiers mentioned in Sec. I.</em></p>
 <p>In classification the input is held fixed and the possible labels are compared. A model with hidden units assigns an energy $E(\mathbf x,\mathbf y,\mathbf h)$ to an input $\mathbf x$, a class vector $\mathbf y$ and a configuration $\mathbf h$ of the hidden units. Summing the Boltzmann weights over $\mathbf h$ gives the joint probability of the visible variables [4, 5],
 $$p(\mathbf x,\mathbf y)=\frac1{\mathcal Z}\sum_{\mathbf h}e^{-\beta E(\mathbf x,\mathbf y,\mathbf h)}=\frac{e^{-\beta F(\mathbf x,\mathbf y)}}{\mathcal Z},\qquad F(\mathbf x,\mathbf y)=-\beta^{-1}\ln\sum_{\mathbf h}e^{-\beta E(\mathbf x,\mathbf y,\mathbf h)} . \tag{2.1}$$
 For $K$ classes with class vectors $\mathbf y^{(1)},\dots,\mathbf y^{(K)}$ the conditional probability is the ratio $p(\mathbf x,\mathbf y^{(k)})/\sum_{k'}p(\mathbf x,\mathbf y^{(k')})$, in which the normalisation $\mathcal Z$ cancels,
@@ -7803,7 +7803,7 @@ The most probable class has the lowest free energy. The cell below verifies Eq. 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b71f9d58">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ebf8e865">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7842,7 +7842,7 @@ The most probable class has the lowest free energy. The cell below verifies Eq. 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a237f9b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8d90b9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7856,7 +7856,7 @@ and Eq. (2.2) is evaluated from $K$ free energies without sampling.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da391f55">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b62a064e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7888,7 +7888,7 @@ and Eq. (2.2) is evaluated from $K$ free energies without sampling.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e493e5cc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52ad758f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,7 +7900,7 @@ The first term is the positive phase and the sum is the negative phase, here an 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5c441e5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d0a72fce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7949,13 +7949,13 @@ The first term is the positive phase and the sum is the negative phase, here an 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39d0d0b0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=020d56f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Quantum-Boltzmann-machines">3. Quantum Boltzmann machines<a class="anchor-link" href="#3.-Quantum-Boltzmann-machines">¶</a></h2><p><em>Paper: Sec. II C, Eqs. (6), (7) (the two displayed equations of that subsection).</em></p>
+<h2 id="3.-Quantum-Boltzmann-machines">3. Quantum Boltzmann machines<a class="anchor-link" href="#3.-Quantum-Boltzmann-machines">¶</a></h2><p><em>Paper: not derived there. Background for the comparison with quantum Boltzmann machines in Sec. I.</em></p>
 <p>In a quantum Boltzmann machine the output and hidden units are qubits, and their Hamiltonian can contain noncommuting terms [7, 8]. A classical input $\mathbf x$ can set the longitudinal fields of a transverse-field Ising model,
 $$\hat H_{\mathbf x}=-\sum_{a&lt;b}J_{ab}\,\hat\sigma^z_a\hat\sigma^z_b-\sum_a\big[h_a(\mathbf x)\,\hat\sigma^z_a+\Gamma_a\hat\sigma^x_a\big]. \tag{3.1}$$
 The projector $\hat P_k$ selects the output configurations assigned to class $k$ and acts as the identity on the hidden qubits. The probability of measuring class $k$ in the thermal state is
@@ -7964,7 +7964,7 @@ If $\Gamma_a=0$ the Hamiltonian is diagonal in the $z$ basis and commutes with e
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5334ce84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b3ab96e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8008,7 +8008,7 @@ If $\Gamma_a=0$ the Hamiltonian is diagonal in the $z$ basis and commutes with e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7a1e5d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e07495ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8020,7 +8020,7 @@ where $\mathrm{Tr}_k$ is the trace over the subspace of class $k$. This is the b
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac596588">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=72fbadf2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8073,7 +8073,7 @@ where $\mathrm{Tr}_k$ is the trace over the subspace of class $k$. This is the b
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4460fe8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83b73701">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8084,13 +8084,13 @@ where $\mathrm{Tr}_k$ is the trace over the subspace of class $k$. This is the b
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=442c48d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ba8752e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Hermitian-operators-on-a-qudit-and-the-displacement-Hamiltonian">4. Hermitian operators on a qudit and the displacement Hamiltonian<a class="anchor-link" href="#4.-Hermitian-operators-on-a-qudit-and-the-displacement-Hamiltonian">¶</a></h2><p><em>Paper: Sec. III A and III B, Eqs. (8)–(11).</em></p>
+<h2 id="4.-Hermitian-operators-on-a-qudit-and-the-displacement-Hamiltonian">4. Hermitian operators on a qudit and the displacement Hamiltonian<a class="anchor-link" href="#4.-Hermitian-operators-on-a-qudit-and-the-displacement-Hamiltonian">¶</a></h2><p><em>Paper: Secs. II A and II B, Eqs. (1b), (3)–(5).</em></p>
 <p>The qudit has the Hilbert space $\mathcal H=\mathbb C^d$ with orthonormal basis $|\ell\rangle$, $\ell=0,\dots,d-1$. Hermitian operators on it are expanded in the identity $\hat\Lambda_0=\mathbb 1$ and the $d^2-1$ generalised Gell-Mann matrices [9, 10]. For every pair of levels $i&lt;j$ there is a symmetric and an antisymmetric matrix,
 $$\hat\Lambda^{\rm s}_{ij}=|i\rangle\langle j|+|j\rangle\langle i|,\qquad\hat\Lambda^{\rm a}_{ij}=-i|i\rangle\langle j|+i|j\rangle\langle i|, \tag{4.1}$$
 and there are $d-1$ diagonal matrices,
@@ -8101,7 +8101,7 @@ At $d=2$ they are the Pauli matrices. The count $2\binom d2+(d-1)=d^2-1$, togeth
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd107cef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=528dad6b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8156,7 +8156,7 @@ $\displaystyle \left[\begin{matrix}1 &amp; 0\\0 &amp; -1\end{matrix}\right]$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c693058f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65b550ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8170,7 +8170,7 @@ because the term $\mu=0$ contributes $\mathrm{Tr}(\hat A)\mathbb 1$ and Eq. (4.4
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=319bb21b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bfad9283">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8206,7 +8206,7 @@ because the term $\mu=0$ contributes $\mathrm{Tr}(\hat A)\mathbb 1$ and Eq. (4.4
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9234616">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e37aa632">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8222,7 +8222,7 @@ where $\bar x_{ij}(\psi)=\langle\psi|\hat X_{ij}|\psi\rangle$ is the image that 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c796f1ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c35214a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8264,7 +8264,7 @@ where $\bar x_{ij}(\psi)=\langle\psi|\hat X_{ij}|\psi\rangle$ is the image that 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f78843a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2032611e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8279,7 +8279,7 @@ where $\mathbf e_k$ is the one-hot vector of the class, $\mathbf f$ holds the cl
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2b8794c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f2c6c9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8307,20 +8307,26 @@ where $\mathbf e_k$ is the one-hot vector of the class, $\mathbf f$ holds the cl
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    class vectors average to zero over the training set, Eq. (4.10)
-[exact]    |y^(k)|^2 = kappa^2 (1 - 2 f_k + |f|^2)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[exact]    |y^(k)|^2 = kappa^2 (1 - 2 f_k + |f|^2)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0880101">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=115d933d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Hamiltonians-and-energies-of-an-image-and-a-label">5. Hamiltonians and energies of an image and a label<a class="anchor-link" href="#5.-Hamiltonians-and-energies-of-an-image-and-a-label">¶</a></h2><p><em>Paper: Sec. III C, Eqs. (12)–(17), and the class-field form, Eq. (31).</em></p>
+<h2 id="5.-Hamiltonians-and-energies-of-an-image-and-a-label">5. Hamiltonians and energies of an image and a label<a class="anchor-link" href="#5.-Hamiltonians-and-energies-of-an-image-and-a-label">¶</a></h2><p><em>Paper: Secs. II A and II C, Eqs. (1), (2), (6)–(8), the class-field form, Eq. (18). The free energy is treated only here.</em></p>
 <p>Applying the displacement construction (4.6) to the class coordinates and adding the result to the image Hamiltonian gives the data Hamiltonian of an image and a class vector,
 $$\hat H_{\mathcal D}(\mathbf x,\mathbf y)=\frac12\sum_{i,j=1}^L\big(\hat X_{ij}-x_{ij}\mathbb 1\big)^2+\frac12\sum_{k'=1}^K\big(\hat Y_{k'}-y_{k'}\mathbb 1\big)^2=\frac12\sum_{a=1}^N\big(\hat Z_a-z_a\mathbb 1\big)^2 . \tag{5.1}$$
 The energy of the pair is the lowest eigenvalue,
@@ -8331,7 +8337,7 @@ The data enter as a field that couples linearly to the operators, plus a multipl
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd3a1e16">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a34ce445">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8380,7 +8386,7 @@ The data enter as a field that couples linearly to the operators, plus a multipl
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=092c02cf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b57bfe9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8396,7 +8402,7 @@ All candidates share the image Hamiltonian and all $K$ class operators. The labe
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6a9511d4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a39c44dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8426,7 +8432,13 @@ All candidates share the image Hamiltonian and all $K$ class operators. The labe
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    class 1: H_k = H_0 + kappa sum f Y - kappa Y_k + |y^(k)|^2/2, Eq. (5.6)
-[exact]    class 2: H_k = H_0 + kappa sum f Y - kappa Y_k + |y^(k)|^2/2, Eq. (5.6)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[exact]    class 2: H_k = H_0 + kappa sum f Y - kappa Y_k + |y^(k)|^2/2, Eq. (5.6)
 [exact]    class 3: H_k = H_0 + kappa sum f Y - kappa Y_k + |y^(k)|^2/2, Eq. (5.6)
 </pre>
 </div>
@@ -8434,7 +8446,7 @@ All candidates share the image Hamiltonian and all $K$ class operators. The labe
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b9d4472">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8410050f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8446,7 +8458,7 @@ The correction is negative and exponentially small in $\beta$ times the gap. The
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa2392c5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ece39e84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8486,7 +8498,7 @@ The correction is negative and exponentially small in $\beta$ times the gap. The
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=81283f1a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=119c8a86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8500,7 +8512,7 @@ For the candidate labels, Eq. (5.6) gives the fields $\mathbf b_k=\mathbf b_\var
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1832385a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=495c8bb5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8542,13 +8554,13 @@ For the candidate labels, Eq. (5.6) gives the fields $\mathbf b_k=\mathbf b_\var
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f7b39c2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12ce3950">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-Bound-for-commuting-pixel-and-class-operators">6. Bound for commuting pixel and class operators<a class="anchor-link" href="#6.-Bound-for-commuting-pixel-and-class-operators">¶</a></h2><p><em>Paper: Sec. III C (last paragraph) and Appendix A 9, Eqs. (A51), (A52).</em></p>
+<h2 id="6.-Bound-for-commuting-pixel-and-class-operators">6. Bound for commuting pixel and class operators<a class="anchor-link" href="#6.-Bound-for-commuting-pixel-and-class-operators">¶</a></h2><p><em>Paper: Sec. II D and Appendix B 5, Eqs. (B12), (B13).</em></p>
 <p>The energy readout (5.5) compares $K$ energies of a system with $d$ levels, and $K$ may exceed $d$. We now ask how many of the $K$ classes can actually be predicted. Assume that every pixel operator commutes with every class operator,
 $$[\hat X_{ij},\hat Y_{k'}]=0\qquad\text{for all }i,j\text{ and }k', \tag{6.1}$$
 while the pixel operators need not commute with each other, and neither do the class operators. Assume also that ties between the class energies are resolved by a fixed order of the classes, for example by the lowest index among the classes of lowest energy. We show that the energy readout then predicts at most $d$ different classes, whatever the images are.</p>
@@ -8562,12 +8574,12 @@ $$a_k+b_k=E_k(\tilde{\mathbf x}_k)\le E_l(\tilde{\mathbf x}_k)\le a_k+b_l , \tag
 that is, $b_k\le b_l$. The same argument with $k$ and $l$ interchanged gives $b_l\le b_k$. Hence $b_k=b_l$, the inequalities in Eq. (6.4) are equalities, and $E_k(\tilde{\mathbf x}_k)=E_l(\tilde{\mathbf x}_k)$ as well as $E_k(\tilde{\mathbf x}_l)=E_l(\tilde{\mathbf x}_l)$. Both classes then have the lowest energy for both images, and a fixed order of the classes selects the same one of them for both. This contradicts the choice of the two images.</p>
 <p><strong>The bound.</strong> The vectors $|\phi_k\rangle$, $k\in\mathcal S$, are mutually orthogonal vectors of $\mathbb C^d$, so
 $$|\mathcal S|\le d . \tag{6.5}$$
-No image of a class outside $\mathcal S$ is classified correctly. For $K&gt;d$ classes with the same number of test images the accuracy is therefore at most $d/K$, and in general it is bounded by the total fraction of the $d$ most frequent classes. The ground states were not assumed to be nondegenerate. On the Fashion-MNIST test set, which has the same number of images in each of the ten classes, commuting pixel and class operators give at most $20\%$ for a qubit and $60\%$ for $d=6$, whereas the trained operators of the paper reach $77.95\%$ and $86.29\%$ (Table II of the paper). An accuracy above $d/K$ thus requires at least one pixel operator and one class operator that do not commute.</p>
+No image of a class outside $\mathcal S$ is classified correctly. For $K&gt;d$ classes with the same number of test images the accuracy is therefore at most $d/K$, and in general it is bounded by the total fraction of the $d$ most frequent classes. The ground states were not assumed to be nondegenerate. On the Fashion-MNIST test set, which has the same number of images in each of the ten classes, commuting pixel and class operators give at most $20\%$ for a qubit and $60\%$ for $d=6$, whereas the trained operators of the paper reach $77.95\%$ and $86.29\%$ (Table I of the paper). An accuracy above $d/K$ thus requires at least one pixel operator and one class operator that do not commute.</p>
 <p>The first cell below tests the bound for operators that are all diagonal in one basis, the simplest case of Eq. (6.1). The count is made first in exact rational arithmetic, where ties are resolved exactly, and then for random real operators.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=42204415">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d1af38d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8605,7 +8617,7 @@ No image of a class outside $\mathcal S$ is classified correctly. For $K&gt;d$ c
     <span class="n">check</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">n_pred</span> <span class="o">&gt;</span> <span class="n">d</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"diagonal operators, d = </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">, K = </span><span class="si">{</span><span class="n">K</span><span class="si">}</span><span class="s2">, 20000 images: </span><span class="si">{</span><span class="n">n_pred</span><span class="si">}</span><span class="s2"> classes predicted, at most d, Eq. (6.5)"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">d_</span><span class="p">,</span> <span class="n">K_b</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">77.95</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">86.29</span><span class="p">)):</span>
     <span class="k">assert</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="n">d_</span><span class="p">,</span> <span class="n">K_b</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">&lt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">table</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[exact]    d = </span><span class="si">{</span><span class="n">d_</span><span class="si">}</span><span class="s2">, K = </span><span class="si">{</span><span class="n">K_b</span><span class="si">}</span><span class="s2"> balanced classes: bound d/K = </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d_</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">K_b</span><span class="si">}</span><span class="s2">% &lt; </span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">% of Table II of the paper"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[exact]    d = </span><span class="si">{</span><span class="n">d_</span><span class="si">}</span><span class="s2">, K = </span><span class="si">{</span><span class="n">K_b</span><span class="si">}</span><span class="s2"> balanced classes: bound d/K = </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d_</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">K_b</span><span class="si">}</span><span class="s2">% &lt; </span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">% of Table I of the paper"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8619,13 +8631,7 @@ No image of a class outside $\mathcal S$ is classified correctly. For $K&gt;d$ c
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    diagonal operators, d = 3, K = 7, 4000 images in rational arithmetic (1179 with tied energies): classes predicted [0, 2, 4], 3 &lt;= d
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[0.0e+00]  diagonal operators, d = 2, K = 8, 20000 images: 2 classes predicted, at most d, Eq. (6.5)
+[0.0e+00]  diagonal operators, d = 2, K = 8, 20000 images: 2 classes predicted, at most d, Eq. (6.5)
 </pre>
 </div>
 </div>
@@ -8647,15 +8653,15 @@ No image of a class outside $\mathcal S$ is classified correctly. For $K&gt;d$ c
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[0.0e+00]  diagonal operators, d = 5, K = 8, 20000 images: 3 classes predicted, at most d, Eq. (6.5)
-[exact]    d = 2, K = 10 balanced classes: bound d/K = 20% &lt; 77.95% of Table II of the paper
-[exact]    d = 6, K = 10 balanced classes: bound d/K = 60% &lt; 86.29% of Table II of the paper
+[exact]    d = 2, K = 10 balanced classes: bound d/K = 20% &lt; 77.95% of Table I of the paper
+[exact]    d = 6, K = 10 balanced classes: bound d/K = 60% &lt; 86.29% of Table I of the paper
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd36bbcc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34e38e16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8671,7 +8677,7 @@ The image selects a block and the block selects its class of smallest $\beta_{k,
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=98045641">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16c5018d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8753,20 +8759,14 @@ The image selects a block and the block selects its class of smallest $\beta_{k,
 [1.8e-14]  ground state at each witness image: common eigenvector of A and B_k, Eq. (6.3)
 [7.1e-15]  its energy is a_k + b_k
 [2.0e-15]  the 5 common eigenvectors of the predicted classes are mutually orthogonal
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[9.3e-15]  E_l(x_k) &lt;= a_k + b_l in all 80 cases with P_k phi_l != 0, Eq. (6.4)
+[9.3e-15]  E_l(x_k) &lt;= a_k + b_l in all 80 cases with P_k phi_l != 0, Eq. (6.4)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=081141e4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8fd3d200">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8776,7 +8776,7 @@ The image selects a block and the block selects its class of smallest $\beta_{k,
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2765e7d2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bfd77566">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8819,13 +8819,13 @@ The image selects a block and the block selects its class of smallest $\beta_{k,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65f0687e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aa8487c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.-Training-and-the-analytical-gradient-of-the-loss">7. Training and the analytical gradient of the loss<a class="anchor-link" href="#7.-Training-and-the-analytical-gradient-of-the-loss">¶</a></h2><p><em>Paper: Sec. III D and III D 1, Eqs. (18)–(25); Appendix A 3 and A 4, Eqs. (A17)–(A34).</em></p>
+<h2 id="7.-Training-and-the-analytical-gradient-of-the-loss">7. Training and the analytical gradient of the loss<a class="anchor-link" href="#7.-Training-and-the-analytical-gradient-of-the-loss">¶</a></h2><p><em>Paper: Sec. II E and II E 1, Eqs. (9)–(15); Appendix B 1, Eqs. (B1)–(B3).</em></p>
 <p>Training turns the $K$ energies of an image into class probabilities, as in Eq. (2.2) with the free energy replaced by the ground-state energy,
 $$p(k\,|\,\mathbf x)=\frac{e^{-\gamma E_k(\mathbf x)}}{\sum_{k'=1}^Ke^{-\gamma E_{k'}(\mathbf x)}} . \tag{7.1}$$
 The positive number $\gamma$ sets how strongly an energy difference favours one class. It is a trained scale of the classical post-processing, independent of the temperature of the qudit, and it does not affect the prediction (5.5). The loss of a training image $n$ with true class $k_n$ is the cross-entropy
@@ -8835,7 +8835,7 @@ $$\frac{\partial\mathcal L_n}{\partial\theta}=\gamma\Big[\partial_\theta E_{k_n}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0305351e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2c5c3ac8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8876,20 +8876,14 @@ $$\frac{\partial\mathcal L_n}{\partial\theta}=\gamma\Big[\partial_\theta E_{k_n}
 [exact]    true class 2: derivative in ln gamma, Eq. (7.3)
 [exact]    true class 3: -ln p = gamma E + ln sum exp(-gamma E), Eq. (7.2)
 [exact]    true class 3: derivative in a coefficient, Eq. (7.3)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    true class 3: derivative in ln gamma, Eq. (7.3)
+[exact]    true class 3: derivative in ln gamma, Eq. (7.3)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c243d0cb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7e97e92">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8908,7 +8902,7 @@ The first term is the positive phase and the sum the negative phase of Sec. 2, h
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1cae5eef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10fc277e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8962,13 +8956,7 @@ The first term is the positive phase and the sum the negative phase of Sec. 2, h
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[numeric]  qubit: (1 + n.sigma)/2 with n = b/|b| projects onto the ground state
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    qubit, operator 1: dE/dtheta_(a,mu) = Tr(G_a Lambda_mu) for mu = 0..3, Eq. (7.6)
+[exact]    qubit, operator 1: dE/dtheta_(a,mu) = Tr(G_a Lambda_mu) for mu = 0..3, Eq. (7.6)
 </pre>
 </div>
 </div>
@@ -8976,20 +8964,14 @@ The first term is the positive phase and the sum the negative phase of Sec. 2, h
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    qubit, operator 2: dE/dtheta_(a,mu) = Tr(G_a Lambda_mu) for mu = 0..3, Eq. (7.6)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    qubit, operator 3: dE/dtheta_(a,mu) = Tr(G_a Lambda_mu) for mu = 0..3, Eq. (7.6)
+[exact]    qubit, operator 3: dE/dtheta_(a,mu) = Tr(G_a Lambda_mu) for mu = 0..3, Eq. (7.6)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=566a3fc3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acdf5e69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9004,7 +8986,7 @@ Every quantity on the right is a trace of a ground-state projector with a known 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3830a1b4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c230cce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9047,20 +9029,26 @@ Every quantity on the right is a trace of a ground-state projector with a known 
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[4.4e-09]  all 325 coefficient derivatives: Eq. (7.9) against finite differences
-[7.8e-11]  derivative in ln gamma: Eq. (7.10) against finite differences
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[7.8e-11]  derivative in ln gamma: Eq. (7.10) against finite differences
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7d49d05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=001855fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-Reconstruction-of-the-ground-state-projector-from-Born-probabilities">8. Reconstruction of the ground-state projector from Born probabilities<a class="anchor-link" href="#8.-Reconstruction-of-the-ground-state-projector-from-Born-probabilities">¶</a></h2><p><em>Paper: Sec. III D 2, Eqs. (26)–(29); Appendix A 2, Eqs. (A2)–(A16).</em></p>
+<h2 id="8.-Reconstruction-of-the-ground-state-projector-from-Born-probabilities">8. Reconstruction of the ground-state projector from Born probabilities<a class="anchor-link" href="#8.-Reconstruction-of-the-ground-state-projector-from-Born-probabilities">¶</a></h2><p><em>Paper: Sec. II E 2, Eq. (16); Appendix A, Eqs. (A1)–(A3).</em></p>
 <p>For candidate $k$ we prepare copies of the ground state $|\psi_k\rangle$. Both the energy and its derivatives involve only the projector $\hat\Pi_k=|\psi_k\rangle\langle\psi_k|$, Eqs. (7.9) and (7.10), which we reconstruct from measurements in a fixed set of orthonormal bases. In a basis that contains $|u\rangle$, the outcome associated with $|u\rangle$ has the Born probability $|\langle u|\psi_k\rangle|^2=\mathrm{Tr}(\hat\Pi_k|u\rangle\langle u|)$.</p>
 <p><strong>Generator means.</strong> Let $r$ index the distinct eigenvalues $\lambda_{\mu r}$ of $\hat\Lambda_\mu$ and let $\hat P_{\mu r}$ project onto the corresponding eigenspace, so that $\hat\Lambda_\mu=\sum_r\lambda_{\mu r}\hat P_{\mu r}$. Measuring in an eigenbasis of $\hat\Lambda_\mu$ gives the outcome probabilities and, weighting them by the eigenvalues, the mean of the generator,
 $$q_{k\mu r}=\mathrm{Tr}\big(\hat\Pi_k\hat P_{\mu r}\big),\qquad b_{k\mu}=\sum_r\lambda_{\mu r}q_{k\mu r}=\mathrm{Tr}\big(\hat\Pi_k\hat\Lambda_\mu\big). \tag{8.1}$$
@@ -9070,7 +9058,7 @@ The trace alone fixes the identity term, which requires no measurement. The cell
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dcf17b37">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=99a77d3b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9112,20 +9100,14 @@ The trace alone fixes the identity term, which requires no measurement. The cell
 [exact]    generator 6: sum_r lambda_r q_r = Tr(rho Lambda), Eq. (8.1)
 [exact]    generator 7: sum_r lambda_r q_r = Tr(rho Lambda), Eq. (8.1)
 [exact]    generator 8: sum_r lambda_r q_r = Tr(rho Lambda), Eq. (8.1)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    rho = 1/d + (1/2) sum_mu b_mu Lambda_mu from the eight generator means, Eq. (8.2)
+[exact]    rho = 1/d + (1/2) sum_mu b_mu Lambda_mu from the eight generator means, Eq. (8.2)
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7f62a899">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6148678">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9143,7 +9125,7 @@ so the probability differences are the means of the symmetric and antisymmetric 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f76a6cd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=acc76ce1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9205,7 +9187,7 @@ so the probability differences are the means of the symmetric and antisymmetric 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f796f2d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bddd5e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9213,11 +9195,11 @@ so the probability differences are the means of the symmetric and antisymmetric 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Grouping the pairs into bases.</strong> The four outcomes (8.3) of one pair do not form a basis, but disjoint pairs can be measured together. When $d=2^n$, label each level by $n$ bits and denote bitwise addition modulo two by $\oplus$. For a nonzero mask $m$, pair every level $i$ with $i\oplus m$. The map $i\mapsto i\oplus m$ changes at least one bit and applying it twice restores $i$, so the $d$ levels fall into $d/2$ disjoint pairs. A prescribed pair $\{i,j\}$ occurs for exactly one mask, $m=i\oplus j$. At fixed phase the two signs give orthogonal vectors within a pair, and vectors of different pairs have disjoint support, so each mask and phase give one orthonormal basis. The $d-1$ masks with two phases each, together with the computational basis, give
 $$M=1+2(d-1)=2d-1\ \text{bases},\qquad M=15\ \text{at}\ d=8 , \tag{8.7}$$
-which cover all $\binom d2$ pairs. The same count holds for any even $d$, because the pairs of an even number of levels can always be arranged into $d-1$ rounds of disjoint pairs, as in a round-robin tournament (Appendix C 3 of the paper), which gives $11$ bases at $d=6$. The bit masks are one explicit arrangement for powers of two. For other even $d$ the routine <code>pair_bases</code> keeps the last level fixed and rotates the others, as in the schedule of a tournament.</p>
+which cover all $\binom d2$ pairs. The same count holds for any even $d$, because the pairs of an even number of levels can always be arranged into $d-1$ rounds of disjoint pairs, as in a round-robin tournament (Appendix A of the paper), which gives $11$ bases at $d=6$. The bit masks are one explicit arrangement for powers of two. For other even $d$ the routine <code>pair_bases</code> keeps the last level fixed and rotates the others, as in the schedule of a tournament.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2752586">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=beaadff8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9270,7 +9252,7 @@ the seven pairings at d = 8 (mask: pairs):
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16090848">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b0ff70d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9281,7 +9263,7 @@ the seven pairings at d = 8 (mask: pairs):
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=250e945c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=710ad1e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9386,13 +9368,13 @@ the seven pairings at d = 8 (mask: pairs):
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e298c021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44ed0463">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.-The-measurement-readout-as-the-energy-readout-in-a-single-state">9. The measurement readout as the energy readout in a single state<a class="anchor-link" href="#9.-The-measurement-readout-as-the-energy-readout-in-a-single-state">¶</a></h2><p><em>Paper: Sec. III E, Eqs. (30)–(38); Appendix A 8, Eqs. (A49), (A50).</em></p>
+<h2 id="9.-The-measurement-readout-as-the-energy-readout-in-a-single-state">9. The measurement readout as the energy readout in a single state<a class="anchor-link" href="#9.-The-measurement-readout-as-the-energy-readout-in-a-single-state">¶</a></h2><p><em>Paper: Sec. II F, Eqs. (17)–(24); Appendix B 4, Eqs. (B10), (B11).</em></p>
 <p>To compare the $K$ Hamiltonians of an image in a common state, set the class vector to its training mean, zero. The class-free Hamiltonian keeps the squares of the class operators,
 $$\hat H_\varnothing(\mathbf x)=\hat H_{\mathcal D}(\mathbf x,\mathbf 0)=\hat H_{\mathcal X}(\mathbf x)+\frac12\sum_{k'=1}^K\hat Y_{k'}^2 , \tag{9.1}$$
 with ground state $|\psi_\varnothing\rangle$, the class-free state, and energy $E_\varnothing(\mathbf x)$. Holding the qudit in this state and taking the expectation value of Eq. (5.6) gives the single-state energy of candidate $k$,
@@ -9405,7 +9387,7 @@ It needs only the expectation values of the class operators in one state per ima
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1091d151">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=adc3f787">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9441,7 +9423,7 @@ It needs only the expectation values of the class operators in one state per ima
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63914c1e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1370336">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9459,7 +9441,7 @@ The first-order term is the expectation value of the field in the unperturbed st
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1e970a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ab5e0eae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9514,7 +9496,13 @@ The first-order term is the expectation value of the field in the unperturbed st
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    qubit: expansion of -|b - lambda w| to second order, Eq. (9.8)
 [exact]    qubit, n = e_z: |&lt;1|w.sigma|0&gt;|^2 = |w|^2 - (n.w)^2
-[3.6e-15]  d = 5: single-state energies, Eq. (9.3)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[3.6e-15]  d = 5: single-state energies, Eq. (9.3)
 [0.0e+00]  argmin of single-state energy = argmax(ybar + kappa f), Eq. (9.4)
 [0.0e+00]  energy lowering is nonnegative for all 50 images and 4 labels, Eq. (9.5)
 [exact]    reversal condition (9.6) reproduces the 14 of 50 images on which the two readouts differ
@@ -9530,7 +9518,7 @@ second-order formula (9.7): residual / field^3 at field scales 0.01, 0.02, 0.04,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34e1a06b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82a520de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9545,13 +9533,13 @@ The second term requires the response of the ground state, derived next.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff0f75fc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d86fbc69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="10.-Response-of-the-ground-state">10. Response of the ground state<a class="anchor-link" href="#10.-Response-of-the-ground-state">¶</a></h2><p><em>Paper: Sec. III E, Eqs. (39), (40); Appendix A 6, Eqs. (A39)–(A42).</em></p>
+<h2 id="10.-Response-of-the-ground-state">10. Response of the ground state<a class="anchor-link" href="#10.-Response-of-the-ground-state">¶</a></h2><p><em>Paper: Sec. II F; Appendix B 2, Eqs. (B4)–(B6).</em></p>
 <p>Let $|\psi_0\rangle$ be a nondegenerate ground state of a differentiable Hamiltonian $\hat H(\theta)$ with excited eigenstates $|\psi_m\rangle$ and energies $E_m$. Differentiating $\hat H|\psi_0\rangle=E_0|\psi_0\rangle$ and collecting the derivatives of the state gives
 $$\big(\hat H-E_0\mathbb 1\big)|\partial_\theta\psi_0\rangle=-\big(\partial_\theta\hat H-\partial_\theta E_0\,\mathbb 1\big)|\psi_0\rangle . \tag{10.1}$$
 Projecting onto $\langle\psi_m|$ with $m&gt;0$ removes the term proportional to $|\psi_0\rangle$, and $\langle\psi_m|\hat H=E_m\langle\psi_m|$ gives $(E_m-E_0)\langle\psi_m|\partial_\theta\psi_0\rangle=-\langle\psi_m|\partial_\theta\hat H|\psi_0\rangle$. The remaining component $\langle\psi_0|\partial_\theta\psi_0\rangle$ is purely imaginary by normalisation and can be set to zero by the choice of the phase of the state along $\theta$. Then
@@ -9562,7 +9550,7 @@ For $\hat H=\hat H_\varnothing(\mathbf x)$ and $\hat O=\hat Y_k$ this is Eq. (9.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84499d2e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=41ecf06b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9612,7 +9600,7 @@ For $\hat H=\hat H_\varnothing(\mathbf x)$ and $\hat O=\hat Y_k$ this is Eq. (9.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7abe2294">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cb56399">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9627,13 +9615,13 @@ where the last term is present only for class operators, with $c_a$ the weight o
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c3093a5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d76cd83">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="11.-Effect-of-an-update-at-fixed-state">11. Effect of an update at fixed state<a class="anchor-link" href="#11.-Effect-of-an-update-at-fixed-state">¶</a></h2><p><em>Paper: Appendix A 5, Eqs. (A35)–(A38).</em></p>
+<h2 id="11.-Effect-of-an-update-at-fixed-state">11. Effect of an update at fixed state<a class="anchor-link" href="#11.-Effect-of-an-update-at-fixed-state">¶</a></h2><p><em>Paper: not derived there. A supplementary result.</em></p>
 <p>To see what a gradient step does to one operator, hold $|\psi_k\rangle$ fixed and take a step of size $\eta&gt;0$ along the negative gradient of the single class energy $E_k$. Write $\hat Q=\hat Q^{(k)}_a$, $\hat G=\hat G^{(k)}_a$ and $\langle\cdot\rangle$ for the expectation value in $|\psi_k\rangle$. By Eq. (7.6) each coefficient changes by $-\eta\,\mathrm{Tr}(\hat G\hat\Lambda_\mu)$, and Eq. (4.5) sums the changes to
 $$\delta\hat Z_a=-\eta\sum_{\mu=0}^{d^2-1}\mathrm{Tr}\big(\hat G\hat\Lambda_\mu\big)\hat\Lambda_\mu=-\eta\Big[2\hat G+\Big(1-\frac2d\Big)\mathrm{Tr}(\hat G)\,\mathbb 1\Big]. \tag{11.1}$$
 Since $\hat\Pi_k|\psi_k\rangle=|\psi_k\rangle$, the definition $\hat G=\frac12(\hat Q\hat\Pi_k+\hat\Pi_k\hat Q)$ gives
@@ -9644,7 +9632,7 @@ The expectation value of $\hat Z_a$ approaches the datum $z_a$ and the fluctuati
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=626f43d4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb5607a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9682,22 +9670,10 @@ The expectation value of $\hat Z_a$ approaches the datum $z_a$ and the fluctuati
 [exact]    d = 2: change of the variance = -2 eta Var(Q), Eq. (11.3)
 [exact]    d = 3: operator shift, Eq. (11.1)
 [exact]    d = 3: Tr G = &lt;G&gt; = &lt;Q&gt; and &lt;{Q,G}&gt; = &lt;Q^2&gt; + &lt;Q&gt;^2, Eq. (11.2)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    d = 3: change of the mean = -eta (3 - 2/d) &lt;Q&gt;, Eq. (11.3)
+[exact]    d = 3: change of the mean = -eta (3 - 2/d) &lt;Q&gt;, Eq. (11.3)
 [exact]    d = 3: change of the variance = -2 eta Var(Q), Eq. (11.3)
 [exact]    d = 4: operator shift, Eq. (11.1)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    d = 4: Tr G = &lt;G&gt; = &lt;Q&gt; and &lt;{Q,G}&gt; = &lt;Q^2&gt; + &lt;Q&gt;^2, Eq. (11.2)
+[exact]    d = 4: Tr G = &lt;G&gt; = &lt;Q&gt; and &lt;{Q,G}&gt; = &lt;Q^2&gt; + &lt;Q&gt;^2, Eq. (11.2)
 [exact]    d = 4: change of the mean = -eta (3 - 2/d) &lt;Q&gt;, Eq. (11.3)
 [exact]    d = 4: change of the variance = -2 eta Var(Q), Eq. (11.3)
 </pre>
@@ -9706,13 +9682,13 @@ The expectation value of $\hat Z_a$ approaches the datum $z_a$ and the fluctuati
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d74bf5a7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac9df5a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="12.-The-energy-landscape-in-the-joint-vector">12. The energy landscape in the joint vector<a class="anchor-link" href="#12.-The-energy-landscape-in-the-joint-vector">¶</a></h2><p><em>Paper: Sec. IV C, Eqs. (41), (42), and the remark on the shift of the prototypes; Appendix A 7, Eqs. (A43)–(A48).</em></p>
+<h2 id="12.-The-energy-landscape-in-the-joint-vector">12. The energy landscape in the joint vector<a class="anchor-link" href="#12.-The-energy-landscape-in-the-joint-vector">¶</a></h2><p><em>Paper: Sec. III C, Eqs. (25), (26); Appendix B 3, Eqs. (B7)–(B9). The shift of the prototypes is described only here.</em></p>
 <p>In a Hopfield network the energy minima store patterns. To ask whether the trained classifier has common minima for images of one class, hold the operators fixed and let both the image and the continuous class vector vary. From Eq. (5.1), $\partial\hat H_{\mathcal D}/\partial z_a=-(\hat Z_a-z_a\mathbb 1)$, and the Hellmann–Feynman theorem (7.4) gives
 $$\frac{\partial E}{\partial z_a}=z_a-\bar z_a(\mathbf z),\qquad\bar z_a(\mathbf z)=\langle\psi_0(\mathbf z)|\hat Z_a|\psi_0(\mathbf z)\rangle . \tag{12.1}$$
 Steepest descent with a dimensionless time $t$, scaled so that the velocity equals the negative gradient, is
@@ -9731,7 +9707,7 @@ the projection of the operator vectors onto the plane perpendicular to the Bloch
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3c0ff667">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=363b0cfa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9770,13 +9746,7 @@ the projection of the operator vectors onto the plane perpendicular to the Bloch
 <pre>[exact]    d|b|/db_i = n_i
 [exact]    dn_i/db_j = (delta_ij - n_i n_j)/|b|
 [exact]    db/dz_a = theta_a
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    dc/dz_a = z_a - theta_(a,0)
+[exact]    dc/dz_a = z_a - theta_(a,0)
            hence dE/dz_a = z_a - theta_(a,0) - theta_a.n = z_a - zbar_a, Eq. (12.1), and d zbar_a/dz_b = theta_a.(1 - n n^T).theta_b/|b|, Eq. (12.6)
 [2.2e-16]  qubit, five operators: E = c - |b|, Eq. (5.9)
 [1.1e-16]  qubit, five operators: chi from the sum over states = closed form (12.6)
@@ -9786,7 +9756,7 @@ the projection of the operator vectors onto the plane perpendicular to the Bloch
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e82d7c0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32851aab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9873,7 +9843,7 @@ end point: residual |z - zbar| = 9.8e-11, largest eigenvalue of chi = 0.7567 &lt
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e70f8b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de546157">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9883,7 +9853,7 @@ end point: residual |z - zbar| = 9.8e-11, largest eigenvalue of chi = 0.7567 &lt
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e540c6a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0226c881">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9916,7 +9886,7 @@ end point: residual |z - zbar| = 9.8e-11, largest eigenvalue of chi = 0.7567 &lt
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d801d642">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=91e2aa55">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9935,7 +9905,7 @@ linearly independent solutions, $784-64+1=721$ for images of $28\times28$ pixels
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=260203e3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=425653a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9993,13 +9963,7 @@ linearly independent solutions, $784-64+1=721$ for images of $28\times28$ pixels
 20 pixels, d = 4: 5 independent shifts, L^2 - d^2 + 1 = 5
 [6.5e-16]  sum_ij u_ij M_ij = 0, Eq. (12.9)
 [8.9e-15]  200 images, all labels: H'_D - H_D is the multiple of the identity of Eq. (12.8), the same for every label
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[2.1e-14]  class energies and single-state energies shift by that constant, class expectations unchanged
+[2.1e-14]  class energies and single-state energies shift by that constant, class expectations unchanged
 [exact]    both readouts give the same predictions on the 200 images
 [7.4e-11]  the minimum displaced by u is a stationary point of the shifted operators
 [8.3e-16]  the descent with the shifted operators from the displaced point ends at the displaced minimum
@@ -10010,13 +9974,13 @@ linearly independent solutions, $784-64+1=721$ for images of $28\times28$ pixels
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a3e213b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9399cae2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="13.-Counting-coefficients,-bases-and-state-preparations">13. Counting coefficients, bases and state preparations<a class="anchor-link" href="#13.-Counting-coefficients,-bases-and-state-preparations">¶</a></h2><p><em>Paper: Sec. III B, III D 2 and Appendix B, Eq. (B1).</em></p>
+<h2 id="13.-Counting-coefficients,-bases-and-state-preparations">13. Counting coefficients, bases and state preparations<a class="anchor-link" href="#13.-Counting-coefficients,-bases-and-state-preparations">¶</a></h2><p><em>Paper: Secs. II B and II E 2; Appendix C 1, Eq. (C1).</em></p>
 <p>The operators are specified by $(L^2+K)\,d^2$ real coefficients, and training adds $\ln\gamma$. For images of $28\times28$ pixels in ten classes this is $794$ coefficient vectors, and at $d=8$
 $$(784+10)\times64=50\,816\ \text{coefficients}. \tag{13.1}$$
 All $L^2$ pixel operators act on the same qudit, so one reconstructed projector per image and label serves every coefficient in Eq. (7.9). The number of measurement bases, $M=2d-1$ from Eq. (8.7), depends on $d$ and not on the image resolution. Each shot consumes a fresh copy of the ground state. For $B$ images per minibatch, $K$ candidates, $M$ bases and $S$ shots per basis over $T$ updates, the number of state preparations is
@@ -10025,7 +9989,7 @@ The corresponding count for two and more qudits is given in Sec. 16.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=28d09aa3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=770a43c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10062,13 +10026,13 @@ S = 100 shots per basis: 1500 copies per candidate, 15000 per image, 3750000 per
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=418e4069">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f99ebaa1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="14.-Two-coupled-qudits:-Hamiltonians-and-derivatives-of-the-energy">14. Two coupled qudits: Hamiltonians and derivatives of the energy<a class="anchor-link" href="#14.-Two-coupled-qudits:-Hamiltonians-and-derivatives-of-the-energy">¶</a></h2><p><em>Paper: Sec. V A, Eqs. (43)–(45), and the numbers of coefficients of Sec. V B; Appendix C 1, Eqs. (C1)–(C3).</em></p>
+<h2 id="14.-Two-coupled-qudits:-Hamiltonians-and-derivatives-of-the-energy">14. Two coupled qudits: Hamiltonians and derivatives of the energy<a class="anchor-link" href="#14.-Two-coupled-qudits:-Hamiltonians-and-derivatives-of-the-energy">¶</a></h2><p><em>Paper: Sec. IV A, Eqs. (27)–(29). The derivatives and the numbers of coefficients are given only here.</em></p>
 <p>Up to this point one qudit carried the whole image and the candidate label. We now take two qudits of $d$ levels each, with the Hilbert space $\mathcal H\otimes\mathcal H$ of dimension $d^2$. Each qudit receives its own part of the input, $\mathbf x^{(1)}$ and $\mathbf x^{(2)}$ with entries $x^{(q)}_p$, $p=1,\dots,N_q$, and the label is shared. Every entry is represented by a pixel operator on its own qudit, $\hat X^{(1)}_p=\hat M^{(1)}_p\otimes\mathbb 1$ and $\hat X^{(2)}_p=\mathbb 1\otimes\hat M^{(2)}_p$, with Hermitian $d\times d$ matrices $\hat M^{(q)}_p=\sum_\mu w^{(q)}_{p,\mu}\hat\Lambda_\mu$ expanded as in Eq. (4.9). The Hamiltonian has the form of Eq. (5.1),
 $$\hat H(\mathbf x^{(1)},\mathbf x^{(2)},\mathbf y)=\frac12\sum_{q=1}^2\sum_{p=1}^{N_q}\big(\hat X^{(q)}_p-x^{(q)}_p\mathbb 1\big)^2+\frac12\sum_{k'=1}^K\big(\hat Y_{k'}-y_{k'}\mathbb 1\big)^2 , \tag{14.1}$$
 and the class energies, the readouts and the losses are those of Secs. 5, 7 and 9. The pixel terms act on one qudit each. The models that are compared differ only in the terms that act on both qudits.</p>
@@ -10083,11 +10047,11 @@ where $\hat h_1$ contains only $\mathbf x^{(1)}$ and $\hat h_2$ only $\mathbf x^
 <p><strong>Explicit coupling and two-body class operators.</strong> To the uncoupled Hamiltonian one can add an interaction with its own real coefficients, or let the class operators themselves act on both qudits,
 $$\hat H_{\rm int}=\sum_{\mu,\nu=1}^{d^2-1}J_{\mu\nu}\,\hat\Lambda_\mu\otimes\hat\Lambda_\nu,\qquad\qquad\hat Y_{k'}=\sum_{\alpha,\beta=0}^{d^2-1}c_{k',\alpha\beta}\,\hat\Lambda_\alpha\otimes\hat\Lambda_\beta . \tag{14.5}$$
 The first model, the explicit coupling, has $(d^2-1)^2$ trainable coefficients $J_{\mu\nu}$, which are zero at the start of the training. In the second, the two-body class operators, the entry $y_{k'}$ of the class vector multiplies a two-qudit operator in Eq. (14.1), so the interaction depends on the label that is tested.</p>
-<p><strong>Number of coefficients.</strong> For an image of $784$ pixels divided into its two halves, each qudit has $392$ pixel operators and $K=10$ single-qudit class operators, so the uncoupled model and the induced coupling have $2\times(392+10)\,d^2$ coefficients, almost the same number as the $(784+10)\,d^2$ of one qudit of $d$ levels that receives the whole image. The explicit coupling adds $(d^2-1)^2$ coefficients, and the two-body class operators have $K\,d^4$ class coefficients in place of $2K\,d^2$. A single qudit of the total dimension $d^2$ has $(784+10)\,d^4$ coefficients. The first cell below evaluates these counts at $d=6$, the values quoted in Sec. V B of the paper, and verifies Eqs. (14.2) and (14.3) for symbolic operators at $d=2$.</p>
+<p><strong>Number of coefficients.</strong> For an image of $784$ pixels divided into its two halves, each qudit has $392$ pixel operators and $K=10$ single-qudit class operators, so the uncoupled model and the induced coupling have $2\times(392+10)\,d^2$ coefficients, almost the same number as the $(784+10)\,d^2$ of one qudit of $d$ levels that receives the whole image. The explicit coupling adds $(d^2-1)^2$ coefficients, and the two-body class operators have $K\,d^4$ class coefficients in place of $2K\,d^2$. A single qudit of the total dimension $d^2$ has $(784+10)\,d^4$ coefficients. The first cell below evaluates these counts at $d=6$ and verifies Eqs. (14.2) and (14.3) for symbolic operators at $d=2$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb48e7f0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8ffeaf49">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10135,20 +10099,8 @@ two qudits of 6 levels, uncoupled or induced coupling       28944 coefficients
 explicit coupling, additional                                1225 coefficients
 two-body class operators                                    41184 coefficients
 one qudit of 36 levels, whole image                       1029024 coefficients
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    square of the class term of two qudits, Eq. (14.2)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    sum_k Y1_k x Y2_k = sum J_(mu nu) Lambda_mu x Lambda_nu with J = sum_k v1_k v2_k^T, Eq. (14.3)
+[exact]    square of the class term of two qudits, Eq. (14.2)
+[exact]    sum_k Y1_k x Y2_k = sum J_(mu nu) Lambda_mu x Lambda_nu with J = sum_k v1_k v2_k^T, Eq. (14.3)
 </pre>
 </div>
 </div>
@@ -10162,7 +10114,7 @@ one qudit of 36 levels, whole image                       1029024 coefficients
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0b5356d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6a95746">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10178,7 +10130,7 @@ Inserted into Eq. (7.3), these derivatives give the gradient of the loss for eve
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=703cfe66">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6eeb9dd7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10215,7 +10167,7 @@ Inserted into Eq. (7.3), these derivatives give the gradient of the loss for eve
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6960da82">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3eb09ae9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10309,13 +10261,13 @@ entanglement entropy of the ground state (at most ln 3 = 1.099): uncoupled 0.000
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6cb3a68">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2edbb2af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="15.-Bound-for-separate-qudits">15. Bound for separate qudits<a class="anchor-link" href="#15.-Bound-for-separate-qudits">¶</a></h2><p><em>Paper: Sec. V C, Eq. (46); Appendix C 2, Eqs. (C4), (C5).</em></p>
+<h2 id="15.-Bound-for-separate-qudits">15. Bound for separate qudits<a class="anchor-link" href="#15.-Bound-for-separate-qudits">¶</a></h2><p><em>Paper: Sec. IV B, Eq. (30) and the argument below it.</em></p>
 <p>Let the label state a relation between the two inputs. Image $A$ is presented to the first qudit and image $B$ to the second, and there are $K=2$ labels, "same class" and "different class". Half of the pairs are of each kind. For a pair of the kind "same" the class is drawn uniformly, for a pair of the kind "different" an ordered pair of unequal classes is drawn uniformly, and the images of these classes are then drawn independently.</p>
 <p><strong>Additive scores.</strong> In the uncoupled model, Eq. (14.4), the energy of each label is $e_1(A,\mathbf y)+e_2(B,\mathbf y)+\frac12|\mathbf y|^2$ with the lowest eigenvalues $e_q$ of $\hat h_q$. The difference of the two class energies is therefore a sum of a function of the first image and a function of the second,
 $$E_{\rm same}(A,B)-E_{\rm diff}(A,B)=g(A)+h(B), \tag{15.1}$$
@@ -10332,7 +10284,7 @@ The value $3/4$ is reached, for classes numbered $a=0,1,\dots$, by $g(A)=-a$ and
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a59a1d5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a54c7af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10399,7 +10351,7 @@ The value $3/4$ is reached, for classes numbered $a=0,1,\dots$, by $g(A)=-a$ and
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40f08151">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f334cc5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10409,11 +10361,11 @@ The value $3/4$ is reached, for classes numbered $a=0,1,\dots$, by $g(A)=-a$ and
 $$\mathcal L[\zeta]=\tfrac12\,\mathbb E_{\rm same}\big[-\ln\sigma(\zeta(A,B))\big]+\tfrac12\,\mathbb E_{\rm diff}\big[-\ln\sigma(-\zeta(A,B))\big]. \tag{15.5}$$
 Both terms are convex in $\zeta$, and $\zeta$ is linear in the values of $g$ and $h$, so a stationary point is a global minimum. Consider the derivative with respect to the value of $g$ at one image $A$. In both kinds of pairs the class of the first image is uniformly distributed, so $A$ is the first image of a pair of the kind "same" and of a pair of the kind "different" with the same probability. The derivatives of the two losses with respect to $\zeta$ are $-[1-\sigma(\zeta)]$ and $\sigma(\zeta)$, which at $\zeta=0$ are $-\frac12$ and $+\frac12$ and cancel. The same holds for $h$. Hence
 $$g+h=0\quad\text{is the minimum, with}\quad\mathcal L=\ln2 . \tag{15.6}$$
-The two losses are strictly convex and every pair of images occurs in one of the two kinds, so the minimum is reached only there. Training the uncoupled model on the energy loss thus leads to a classifier that does not distinguish the two labels, in agreement with the accuracy of $50\%$ that the paper reports for this model (Fig. 6 of the paper), below the bound (15.4). The cell below verifies the stationarity for symbolic functions of three classes, and minimises Eq. (15.5) numerically from a random start.</p>
+The two losses are strictly convex and every pair of images occurs in one of the two kinds, so the minimum is reached only there. Training the uncoupled model on the energy loss thus leads to a classifier that does not distinguish the two labels, in agreement with the accuracy of $50\%$ that the paper reports for this model (Sec. IV B), below the bound (15.4). The cell below verifies the stationarity for symbolic functions of three classes, and minimises Eq. (15.5) numerically from a random start.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ab0fa487">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=013a082b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10462,7 +10414,7 @@ The two losses are strictly convex and every pair of images occurs in one of the
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c890629">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65f988fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10472,7 +10424,7 @@ The two losses are strictly convex and every pair of images occurs in one of the
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c1b41ce6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a17e040d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10516,13 +10468,7 @@ The two losses are strictly convex and every pair of images occurs in one of the
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[1.8e-14]  uncoupled: mixed second difference of E_same - E_diff vanishes for both readouts, Eq. (15.1)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>           induced coupling: mixed second difference -0.1665 (energy readout), -0.3710 (measurement readout)
+           induced coupling: mixed second difference -0.1665 (energy readout), -0.3710 (measurement readout)
            explicit coupling: mixed second difference +0.1643 (energy readout), +0.3611 (measurement readout)
            two-body class operators: mixed second difference +0.4684 (energy readout), +1.1795 (measurement readout)
 </pre>
@@ -10531,7 +10477,7 @@ The two losses are strictly convex and every pair of images occurs in one of the
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16417dec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fa5efba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10544,7 +10490,7 @@ The difference is negative exactly for $a=b$, so all four pairs are classified c
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1738b4e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=305bb317">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10661,20 +10607,20 @@ ln 2 = 0.693147;  E_same - E_diff is listed for (a, b) = ++, +-, -+, --
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>induced coupling   seed 2: loss 0.8176 -&gt; 0.000445;  E_same - E_diff = -1.825 +1.732 +1.839 -1.727;  4 of 4 pairs correct
-training time 17 s
+training time 5 s
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=327c1969">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa66fc4f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="16.-Gradient-for-a-register-of-several-qudits-from-local-measurements">16. Gradient for a register of several qudits from local measurements<a class="anchor-link" href="#16.-Gradient-for-a-register-of-several-qudits-from-local-measurements">¶</a></h2><p><em>Paper: Sec. V A (last paragraph); Appendix C 3, Eqs. (C6)–(C11).</em></p>
+<h2 id="16.-Gradient-for-a-register-of-several-qudits-from-local-measurements">16. Gradient for a register of several qudits from local measurements<a class="anchor-link" href="#16.-Gradient-for-a-register-of-several-qudits-from-local-measurements">¶</a></h2><p><em>Paper: Sec. IV A (last paragraph). The derivation for a register is given only here.</em></p>
 <p>The derivatives of Sec. 14 keep their form for any number of qudits. Consider a register of $Q$ qudits of $d$ levels, and write $\hat\Lambda^{(q)}_\mu$ for the matrix $\hat\Lambda_\mu$ acting on qudit $q$ and the identity on the others. The pixel operators act on one qudit, $\hat X^{(q)}_p=\sum_\mu w^{(q)}_{p,\mu}\hat\Lambda^{(q)}_\mu$, and the class operators are sums over the qudits, $\hat Y_{k'}=\sum_q\hat Y^{(q)}_{k'}$ with $\hat Y^{(q)}_{k'}=\sum_\mu v^{(q)}_{k',\mu}\hat\Lambda^{(q)}_\mu$. The Hamiltonian is Eq. (14.1) with the sum over all qudits. The square of the class term contains the products $\hat Y^{(q)}_{k'}\hat Y^{(q')}_{k'}$ for every pair of qudits, the induced coupling, and one can add the explicit interaction $\sum_{q&lt;q'}\sum_{\mu,\nu\ge1}J^{(qq')}_{\mu\nu}\hat\Lambda^{(q)}_\mu\hat\Lambda^{(q')}_\nu$. Every term acts on at most two qudits.</p>
 <p><strong>Local means and correlators.</strong> For the ground state $|\psi_k\rangle$ of a given input and candidate label define
 $$b^{(q)}_\mu=\langle\psi_k|\hat\Lambda^{(q)}_\mu|\psi_k\rangle,\qquad C^{(qq')}_{\mu\nu}=\langle\psi_k|\hat\Lambda^{(q)}_\mu\hat\Lambda^{(q')}_\nu|\psi_k\rangle, \tag{16.1}$$
@@ -10693,7 +10639,7 @@ real numbers per ground state. With $n=d^2-1$ the binomial expansion $d^{2Q}-1=(
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b0961e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac4be21d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10732,13 +10678,7 @@ real numbers per ground state. With $n=d^2-1$ the binomial expansion $d^{2Q}-1=(
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[exact]    d = 2: (1/2){Lambda_alpha, Lambda_mu} = sum_lambda D Lambda_lambda for all 16 pairs, Eq. (16.2)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[exact]    d = 3: (1/2){Lambda_alpha, Lambda_mu} = sum_lambda D Lambda_lambda for all 81 pairs, Eq. (16.2)
+[exact]    d = 3: (1/2){Lambda_alpha, Lambda_mu} = sum_lambda D Lambda_lambda for all 81 pairs, Eq. (16.2)
 [exact]    Q = 2: 2(d^2 - 1) + (d^2 - 1)^2 = d^4 - 1, Eq. (16.6)
 [exact]    Q = 3: d^(2Q) - 1 exceeds the count (16.6) by sum_(j &gt;= 3) binomial(Q, j) (d^2 - 1)^j &gt; 0
 [exact]    Q = 4: d^(2Q) - 1 exceeds the count (16.6) by sum_(j &gt;= 3) binomial(Q, j) (d^2 - 1)^j &gt; 0
@@ -10751,7 +10691,7 @@ numbers per ground state at d = 8: Q = 2: 4095 of 4095;  Q = 4: 24066 of 1677721
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa0b0c73">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3f20738">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10766,7 +10706,7 @@ $$N_{\rm prep}=T\,B\,K\,M^2\,S . \tag{16.8}$$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59045131">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3fd0c548">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10841,15 +10781,15 @@ $$N_{\rm prep}=T\,B\,K\,M^2\,S . \tag{16.8}$$</p>
 two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25e+10, Eq. (16.8)
 [7.8e-16]  Q = 3, d = 2: means and correlators (16.1) from the joint probabilities of 9 settings (all combinations: 27)
 [6.2e-15]  the energy as a linear combination of these means and correlators
+[4.5e-09]  all 87 derivatives of the energy, Eqs. (16.3)-(16.5), from these settings against finite differences
+[1.8e-15]  and against the traces with the full projector, Eqs. (14.6)-(14.8)
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[4.5e-09]  all 87 derivatives of the energy, Eqs. (16.3)-(16.5), from these settings against finite differences
-[1.8e-15]  and against the traces with the full projector, Eqs. (14.6)-(14.8)
-[6.7e-16]  Q = 2, d = 4: means and correlators (16.1) from the joint probabilities of 49 settings (all combinations: 49)
+<pre>[6.7e-16]  Q = 2, d = 4: means and correlators (16.1) from the joint probabilities of 49 settings (all combinations: 49)
 [8.9e-16]  the energy as a linear combination of these means and correlators
 </pre>
 </div>
@@ -10865,19 +10805,19 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=003f54b8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff7e2d97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="17.-A-classifier-trained-from-start-to-finish">17. A classifier trained from start to finish<a class="anchor-link" href="#17.-A-classifier-trained-from-start-to-finish">¶</a></h2><p><em>Paper: Secs. III D, III E and IV, on a smaller data set.</em></p>
-<p>This section runs the whole protocol on the 8×8 handwritten digits distributed with scikit-learn (1797 images, ten classes), with a qudit of <code>D_SMALL</code> levels. The ten classes exceed the four levels. The first 1300 images are used for training and the remaining 497 for testing. Intensities are divided by their maximum, 16, and the mean training image is subtracted. Each operator is initialised as $(P+P^{\rm T})/2+i(Q-Q^{\rm T})/2$ with independent Gaussian entries of standard deviation $\varsigma/\sqrt d$, where $\varsigma$ is the standard deviation of the entries of the joint training vectors, and $\gamma=1$, $\kappa=2$.</p>
+<h2 id="17.-A-classifier-trained-from-start-to-finish">17. A classifier trained from start to finish<a class="anchor-link" href="#17.-A-classifier-trained-from-start-to-finish">¶</a></h2><p><em>Paper: Secs. II E, II F and III, on a smaller data set.</em></p>
+<p>This section runs the whole protocol on the 8×8 handwritten digits distributed with scikit-learn (1797 images, ten classes), with a qudit of <code>D_SMALL</code> levels. The ten classes exceed the four levels. The first 1300 images are used for training and the remaining 497 for testing. Intensities are divided by their maximum, 16, and the mean training image is subtracted. The initial coefficients are independent Gaussian random numbers with zero mean and standard deviation $\varsigma/\sqrt{2d}$ for the Gell-Mann matrices and $\varsigma/d$ for the identity, where $\varsigma$ is the standard deviation of the entries of the joint training vectors, and $\gamma=1$, $\kappa=2$.</p>
 <p>At every update the ground states of the $B\times K$ candidate Hamiltonians are obtained by diagonalisation, which simulates state preparation. Their Born probabilities in the $2d-1$ bases of Sec. 8 are then the only information passed on. The projectors are reconstructed with Eq. (8.5), and the loss and its gradient follow from Eqs. (7.8)–(7.10). The first cell checks this gradient against finite differences on the initial operators.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1e8bb1d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6965098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10894,6 +10834,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 <span class="n">cv</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">qe</span><span class="o">.</span><span class="n">class_vectors</span><span class="p">(</span><span class="n">y_train</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">kappa_n</span><span class="p">)</span>
 <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">x_train</span><span class="p">,</span> <span class="n">cv</span><span class="p">[</span><span class="n">y_train</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">initial_coefficients</span><span class="p">(</span><span class="n">seed</span><span class="p">):</span>
+    <span class="c1"># independent Gaussian coefficients, drawn as the coefficients of the Hermitian matrix (P + P^T)/2 + i (Q - Q^T)/2</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
     <span class="n">P</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_pix</span> <span class="o">+</span> <span class="n">K</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="n">sigma</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">Q</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_pix</span> <span class="o">+</span> <span class="n">K</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="n">sigma</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">qe</span><span class="o">.</span><span class="n">coefficients</span><span class="p">((</span><span class="n">P</span> <span class="o">+</span> <span class="n">P</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="p">(</span><span class="n">Q</span> <span class="o">-</span> <span class="n">Q</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
@@ -10938,7 +10879,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e62ce842">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5280ff52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10948,7 +10889,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b757ad8d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4db578f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11006,13 +10947,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[4.4e-16]  measurement loss from scores = loss from single-state energies
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[4.4e-10]  gradient of the measurement loss with the state response, Eq. (10.5), against finite differences, 50 coefficients
+[4.4e-10]  gradient of the measurement loss with the state response, Eq. (10.5), against finite differences, 50 coefficients
 [2.3e-10]  its derivative in ln gamma against finite differences
 </pre>
 </div>
@@ -11020,7 +10955,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e0f6251">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e80041a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11030,7 +10965,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6cbeb9a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75ffa142">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11081,7 +11016,7 @@ two qudits, d = 8, S = 10 shots per setting, K = 10: N_prep = T B K M^2 S = 2.25
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>training time 178 s;  gamma = 2.37 (energy), 2.04 (measurement)
+<pre>training time 59 s;  gamma = 2.37 (energy), 2.04 (measurement)
 
 training                                   energy readout   measurement readout   readouts differ on
 energy loss, exact Born probabilities         90.54%           91.75%              18 of 497
@@ -11101,7 +11036,7 @@ energy loss, 100 shots per basis              90.14%           91.55%           
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10b0406b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0953cc53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11112,7 +11047,7 @@ energy loss, 100 shots per basis              90.14%           91.55%           
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f4ba37b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5907a0af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11122,7 +11057,7 @@ energy loss, 100 shots per basis              90.14%           91.55%           
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=883d95b2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cfc25219">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11176,7 +11111,7 @@ energy loss, 100 shots per basis              90.14%           91.55%           
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0316a07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1edb8495">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11186,7 +11121,7 @@ energy loss, 100 shots per basis              90.14%           91.55%           
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8fdebf61">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f7d05a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11255,18 +11190,18 @@ images ending at a minimum of their true class: 50.1%
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea4feb05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26de1509">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="18.-The-stored-models-of-the-paper">18. The stored models of the paper<a class="anchor-link" href="#18.-The-stored-models-of-the-paper">¶</a></h2><p><em>Paper: Sec. IV A, Fig. 2, and Appendix B 2, Table II at $d=8$.</em></p>
+<h2 id="18.-The-stored-models-of-the-paper">18. The stored models of the paper<a class="anchor-link" href="#18.-The-stored-models-of-the-paper">¶</a></h2><p><em>Paper: Sec. III A, Fig. 2, and Appendix C 2, Table I at $d=8$.</em></p>
 <p>If the trained coefficients of the paper are available at <code>PAPER_DATA</code> and <code>PAPER_RUNS</code>, the last cell recomputes the test accuracies of both readouts at $d=8$ from the stored coefficients, with the routines of this notebook: the expansion (4.9), the Hamiltonians (5.3) and the readouts (5.5) and (9.4). The energy classifiers were trained from exact Born probabilities in double precision and the measurement classifiers by automatic differentiation in single precision. Without the files the cell reports that they are missing and the notebook ends normally.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6674b8a5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=92ea8c0f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11314,14 +11249,60 @@ images ending at a minimum of their true class: 50.1%
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>stored models of the paper not found at PAPER_DATA / PAPER_RUNS; this section is skipped
+<pre>dataset   seed   energy-trained: energy / measurement readout    measurement-trained: measurement readout
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>mnist     0      9630 / 9446 of 10000                         9604 of 10000
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>mnist     1      9627 / 9469 of 10000                         9613 of 10000
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>mnist     2      9634 / 9499 of 10000                         9597 of 10000
+mnist     mean   energy 96.30%, measurement readout of the same operators 94.71% (difference 1.59), measurement classifier 96.05% (difference 0.26)
+
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>fashion   0      8661 / 8423 of 10000                         8630 of 10000
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>fashion   1      8678 / 8420 of 10000                         8638 of 10000
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>fashion   2      8644 / 8402 of 10000                         8620 of 10000
+fashion   mean   energy 86.61%, measurement readout of the same operators 84.15% (difference 2.46), measurement classifier 86.29% (difference 0.32)
+
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b4ab3b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66bcf656">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

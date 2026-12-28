@@ -6,11 +6,11 @@ precision. Prints only.
 usage: python experiments/two_qudits/gradient_check.py halves | pairs
   halves   two qubits and two qutrits, K = 3 with unequal class frequencies, the single qudit and the five two-qudit
            models. Also compares core.solve with Hamiltonians built term by term from Kronecker products as in
-           Eq. (43), checks the product ground state of the uncoupled model and the basis routines.
+           Eq. (27), checks the product ground state of the uncoupled model and the basis routines.
   pairs    K = 2 with f = (1/2, 1/2) (task "same") and K = 10 with f = 1/10 (task "sum"), d = 2, 3, 4, the five
            two-qudit models.
-The outputs of the runs of the paper are stored/gradient_check_halves.log and stored/gradient_check_pairs.log; the
-largest deviation is 1.2e-9 and 3.1e-9, respectively (Appendix C 4: within 4e-9).
+The outputs of the archived runs are stored/gradient_check_halves.log and stored/gradient_check_pairs.log; the
+largest deviation is 1.2e-9 and 3.1e-9, respectively.
 """
 
 import os
@@ -71,7 +71,7 @@ def halves():
                 worst = max(worst, err)
                 say(f"  mode={mode:17s} parameters={npar:4d} loss={loss:.6f} max|grad|={gmax:.3e} "
                     f"max|analytic-FD|={err:.3e}" + (f" (J or c entries: {errJ:.3e})" if ("J" in p or "c" in p) else ""))
-            # Hamiltonians term by term: H = 1/2 sum (X - x)^2 + 1/2 sum (Y_k - y_k)^2 (+ J term), Eq. (43)
+            # Hamiltonians term by term: H = 1/2 sum (X - x)^2 + 1/2 sum (Y_k - y_k)^2 (+ J term), Eq. (27)
             p = core.init_params(rng, "induced+explicit", d, N1, N2, K, scale=0.7)
             p["J"] = rng.normal(size=p["J"].shape) * 0.3
             A1, Y1, A2, Y2 = (core.ops(p[k]) for k in ("t1", "y1", "t2", "y2"))

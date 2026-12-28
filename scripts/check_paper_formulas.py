@@ -16,15 +16,15 @@ Formulas checked (equation names of the manuscript source in brackets)
      [eq:parametrisation], and the number of trained numbers (L^2 + K) d^2 + 1
   2  dE_k / d theta_a,mu = Tr[G_a^(k) Lambda_mu], G_a^(k) = {Z_a - z_a^(k), |psi_k><psi_k|} / 2  [eq:matrix_gradient]
   3  dL_n / d theta_a,mu = gamma Tr{[G_a^(k_n) - sum_k p(k|x) G_a^(k)] Lambda_mu}  [eq:entry_gradient]
-  4  dL_n / d gamma = E_k_n - sum_k p(k|x) E_k
+  4  dL_n / d gamma = E_k_n - sum_k p(k|x) E_k  [eq:log_scale_gradient, printed there for ln gamma]
   5  xbar_ij = w_ij . n, ybar_k = v_k . n with n_0 = 1  (Bloch-vector form; in the code only, no longer in the paper)
   6  H(z) = 1/2 sum_a Z_a^2 - sum_mu u_mu Lambda_mu + (|z|^2/2 - sum_a theta_a,0 z_a) 1, u_mu = sum_a theta_a,mu z_a
      (in the code only, no longer in the paper)
   7  <dH/d theta_a,mu> in the Bloch vector, with the symmetric structure constants  (in the code only)
   8  a gradient step of a coefficient vector: dZ_a = -eta [2 G + (1 - 2/d) Tr G 1], and the changes of the
-     expectation value and of the fluctuation  [eq:app_step]
+     expectation value and of the fluctuation  (in the code only, no longer in the paper)
   9  single-state energies: Etilde_k = A(x) - kappa ybar_k - kappa^2 f_k, and the measurement loss as the
-     cross-entropy of softmax(-gamma Etilde_k)  [eq:mismatch, eq:measurement_loss]
+     cross-entropy of softmax(-gamma Etilde_k)  [eq:app_mismatch, eq:measurement_loss]
 
 Run:  PYTHONPATH=src python scripts/check_paper_formulas.py      (exits with an error if a check fails)
 """

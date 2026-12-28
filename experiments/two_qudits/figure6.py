@@ -1,4 +1,4 @@
-"""Figure 6 of the paper: balanced test accuracy on pairs of MNIST images (same or different digit) for two qudits
+"""Supplementary plot for Sec. IV B (the paper gives the result in words): balanced test accuracy on pairs of MNIST images (same or different digit) for two qudits
 and the four couplings, from the compact stored results. NumPy and Matplotlib only.
 
 usage: python experiments/two_qudits/figure6.py OUTPUT.pdf
@@ -55,4 +55,4 @@ handles = [plt.Line2D([], [], marker=markers[d], ls="", ms=4.2, mew=0.9, color=c
 ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.01, 0.16), frameon=False, handletextpad=0.2, borderaxespad=0.3)
 fig.tight_layout(pad=0.3)
 fig.savefig(dest, metadata={"CreationDate": None})
-print("Figure 6 written to", dest)
+print("Pair plot written to", dest)

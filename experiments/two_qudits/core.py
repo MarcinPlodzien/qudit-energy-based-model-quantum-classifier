@@ -1,18 +1,18 @@
-"""Energy-based classifier with two coupled qudits (paper, Sec. V and Appendix C). NumPy, double precision, CPU.
+"""Energy-based classifier with two coupled qudits (paper, Sec. IV). NumPy, double precision, CPU.
 
 Qudit 1 carries the input x1 and qudit 2 the input x2 (the two halves of one image, or two whole images); the label
 is shared. The joint index of the two qudits is i * d + j with qudit 1 first.
 
 Models (mode)
-  "single"            one qudit of dimension d which receives all pixels (the model of Sec. III). With d equal to the
+  "single"            one qudit of dimension d which receives all pixels (the model of Sec. II). With d equal to the
                       joint dimension of two qudits every operator is general on the joint space.
   "uncoupled"         pixel operators M (x) 1 and 1 (x) M; class operators Y_k = Y1_k (x) 1 + 1 (x) Y2_k; the
-                      Hamiltonian of Eq. (43) with the products sum_k Y1_k (x) Y2_k removed, H = h1 (x) 1 + 1 (x) h2
-  "induced"           the full sum of squares of Eq. (43): H_uncoupled + sum_k Y1_k (x) Y2_k
-  "explicit"          H_uncoupled + sum_{mu,nu>=1} J_mu,nu Lambda_mu (x) Lambda_nu, Eq. (44); J real, trainable and
+                      Hamiltonian of Eq. (27) with the products sum_k Y1_k (x) Y2_k removed, H = h1 (x) 1 + 1 (x) h2
+  "induced"           the full sum of squares of Eq. (27): H_uncoupled + sum_k Y1_k (x) Y2_k
+  "explicit"          H_uncoupled + sum_{mu,nu>=1} J_mu,nu Lambda_mu (x) Lambda_nu, Eq. (28); J real, trainable and
                       zero at the start
   "induced+explicit"  H_induced + the same free J
-  "twobody_class"     local pixel operators; class operators general on the joint space, Eq. (45),
+  "twobody_class"     local pixel operators; class operators general on the joint space, Eq. (29),
                       Y_k = sum_{a,b=0}^{d^2-1} c[k,a,b] Lambda_a (x) Lambda_b; H = sum of squares
 
 Parameters (dict of real arrays): "t1" (N1, d^2), "t2" (N2, d^2) Gell-Mann coefficients of the pixel operators of
@@ -26,7 +26,8 @@ Every Hamiltonian is  H(x, k) = [image part](x) + [label part](k) + const(x, k),
                l_q(k) = 1/2 sum_k' Yq_k'^2 - sum_k' y^(k)_k' Yq_k',
                V = [induced] sum_k Y1_k (x) Y2_k + [explicit] sum J_mu,nu Lambda_mu (x) Lambda_nu;
                twobody_class: 1/2 sum_k' Y_k'^2 - sum_k' y^(k)_k' Y_k'
-The gradient is the analytic Hellmann-Feynman gradient of Appendix C 1; it needs the ground states only.
+The gradient is the analytic Hellmann-Feynman gradient, Eqs. (14.6)-(14.8) of the companion notebook; it needs the ground
+states only.
 """
 import numpy as np
 from scipy.linalg import lapack
@@ -172,8 +173,10 @@ def class_vectors(train_classes, K, kappa):
 
 
 def init_params(rng, mode, d, N1, N2, K, scale, gamma=1.0):
-    """Initial operators (P + P^T)/2 + i (Q - Q^T)/2 with Gaussian P, Q of standard deviation scale / sqrt(d)
-    (Appendix B), d the dimension of the qudit the operator acts on. Returned as coefficients.
+    """Initial coefficients: independent Gaussian numbers of standard deviation scale / sqrt(2 d), and scale / d for the
+    identity, drawn as the coefficients of (P + P^T)/2 + i (Q - Q^T)/2 with Gaussian P, Q of standard
+    deviation scale / sqrt(d)
+    (Appendix C 1), d the dimension of the qudit the operator acts on. Returned as coefficients.
     The random numbers are drawn in the same order for all two-qudit modes, so a given rng state gives the same
     local operators in every two-qudit mode. J and the two-body class coefficients start at zero."""
     def herm(n):
@@ -201,7 +204,7 @@ def n_parameters(params):
 
 def interaction(params, mode):
     """V (d^2, d^2) = c sum_k Y1_k (x) Y2_k + sum J_mu,nu L_mu (x) L_nu, or None: the products of the class
-    term of Eq. (43) and the interaction of Eq. (44)."""
+    term of Eq. (27) and the interaction of Eq. (28)."""
     if mode in ("single", "uncoupled", "twobody_class"):
         return None
     d = int(round(np.sqrt(params["y1"].shape[1])))
@@ -264,7 +267,7 @@ def solve(params, mode, x1, x2, cv):
 
 
 def log_probs(E, gamma):
-    """ln p(k|x) = ln softmax_k(-gamma E_k), Eq. (18)."""
+    """ln p(k|x) = ln softmax_k(-gamma E_k), Eq. (9)."""
     u = -gamma * E; m = u.max(1, keepdims=True)
     return u - m - np.log(np.exp(u - m).sum(1, keepdims=True))
 
@@ -287,7 +290,7 @@ def _weighted(w, rho=None, v=None):
 
 
 def _site_grad(A, Y, x, cv, w, rho=None, v=None):
-    """Gradients of one qudit without cross terms, Eq. (C1) summed over images and labels:
+    """Gradients of one qudit without cross terms, Eq. (14.6) of the notebook summed over images and labels:
     pixels: Re Tr(M_p L_mu) with M_p = 1/2 {A_p, S} - D_p, returned as coefficients (N, d^2);
     local class parts: the matrices M_k' = 1/2 {Y_k', S} - D_k' (K, d, d), or None when Y is None.
     Uses 1/2 {A, S} = Herm(A S) for Hermitian A, S and the linearity of to_coeff: to_coeff(D_p) = x^T to_coeff(R)."""
@@ -303,14 +306,14 @@ def _site_grad(A, Y, x, cv, w, rho=None, v=None):
 
 def loss_and_grad(params, mode, x1, x2, cv, classes):
     """Energy loss (mean cross-entropy of softmax(-gamma E_k)) and its analytic gradient for every parameter
-    (Eqs. (20)-(25) with the derivatives of Appendix C 1)."""
+    (Eqs. (11)-(15) with the derivatives of Eqs. (14.6)-(14.8) of the companion notebook)."""
     n, K = len(classes), len(cv)
     gamma = np.exp(params["lng"])
     E, st = solve(params, mode, x1, x2, cv)
     logp = log_probs(E, gamma)
     loss = -logp[np.arange(n), classes].mean()
     w = gamma * (np.eye(K)[classes] - np.exp(logp)) / n        # dL/dE_nk
-    g = {"lng": np.array((w * E).sum())}                       # Eq. (23)
+    g = {"lng": np.array((w * E).sum())}                       # Eq. (13)
     A1 = ops(params["t1"]); d = A1.shape[-1]
     if mode == "single":
         g["t1"], MY1 = _site_grad(A1, ops(params["y1"]), x1, cv, w, v=st["v"])
@@ -324,7 +327,7 @@ def loss_and_grad(params, mode, x1, x2, cv, classes):
         Rk = np.einsum("nk,nki,nkj->kij", w, psi, psi.conj(), optimize=True)   # sum_n w_nk Pi_nk, (K, D, D)
         S = Rk.sum(0)
         Y = ops2(params["c"])
-        MY = 0.5 * (Y @ S + S @ Y) - np.tensordot(cv.T, Rk, axes=(1, 0))       # Eq. (C1)
+        MY = 0.5 * (Y @ S + S @ Y) - np.tensordot(cv.T, Rk, axes=(1, 0))       # notebook, Eq. (14.6)
         g["c"] = to_coeff2(MY, d)
         return loss, g
     Y1, Y2 = ops(params["y1"]), ops(params["y2"])
@@ -336,7 +339,7 @@ def loss_and_grad(params, mode, x1, x2, cv, classes):
         if "induced" in mode:                                  # products Y1 (x) Y2 kept
             MY1 = MY1 + np.einsum("ajcb,kbj->kac", W, Y2)      # T1_k[i',i] = sum_jj' W[i',j',i,j] Y2_k[j,j']
             MY2 = MY2 + np.einsum("ibaj,kai->kbj", W, Y1)      # T2_k[j',j] = sum_ii' W[i',j',i,j] Y1_k[i,i']
-        if "explicit" in mode:                                 # Eq. (C3): dL/dJ_mn = sum_nk w_nk <L_m (x) L_n>
+        if "explicit" in mode:                                 # notebook, Eq. (14.8): dL/dJ_mn = sum_nk w_nk <L_m (x) L_n>
             G = gm(d)[1:]
             g["J"] = np.einsum("abij,mia,njb->mn", W, G, G, optimize=True).real
     g["y1"], g["y2"] = to_coeff(MY1), to_coeff(MY2)

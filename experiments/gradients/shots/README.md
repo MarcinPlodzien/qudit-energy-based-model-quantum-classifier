@@ -8,7 +8,7 @@ After restoring the checkpoints and images, run the following command at the rep
 python experiments/gradients/shots/readouts.py
 ~~~
 
-The horizontal axis gives the number of independent draws for each basis, candidate label and training image. The vertical axis gives classification accuracy on all 10,000 test examples after 4,000 Adam updates. In Figure 6 each circle uses finite counts during training and exact class energies during inference. The dashed line marks the exact-probability reference.
+The horizontal axis gives the number of independent draws for each basis, candidate label and training image. The vertical axis gives classification accuracy on all 10,000 test examples after 4,000 Adam updates. In this plot each circle uses finite counts during training and exact class energies during inference. The dashed line marks the exact-probability reference.
 
 [Accuracy plot](../../../figures/fig_shots_d8.pdf) · [Per-seed results](runs.csv) · [Means and sample standard deviations](summary.csv) · [Train](../train.py) · [Verify](evaluate.py) · [Plot](plot.py)
 

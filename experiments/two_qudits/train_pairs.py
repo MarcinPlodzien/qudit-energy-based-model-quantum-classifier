@@ -1,4 +1,4 @@
-"""Train one two-qudit model on pairs of images (paper, Sec. V C and Fig. 6) and test it on the fixed test pairs.
+"""Train one two-qudit model on pairs of images (paper, Sec. IV B) and test it on the fixed test pairs.
 
 usage: train_pairs.py TASK D MODEL SEED [--processes N] [--steps T] [--output-dir DIR]
   TASK    same   K = 2, pairs of MNIST images: label 0 "same digit", 1 "different digit"
@@ -6,12 +6,12 @@ usage: train_pairs.py TASK D MODEL SEED [--processes N] [--steps T] [--output-di
           sum    K = 10, pairs of MNIST images: label (digit A + digit B) mod 10
   MODEL   uncoupled | induced | explicit | induced+explicit | twobody_class
           A suffix "@yS", for example induced@y4, multiplies the initial class operators by S. This is outside the
-          protocol of the paper and is used only for the control of the induced coupling in Sec. V C.
-Image A is on qudit 1 and image B on qudit 2, each with its 784 pixel operators. Protocol of Appendix B 1 and C 4:
+          protocol of the paper and is used only for the control of the induced coupling in Sec. IV B.
+Image A is on qudit 1 and image B on qudit 2, each with its 784 pixel operators. Protocol of Appendix C 1:
 images = first 20 000 training images; kappa = 2; 4 000 Adam updates; a minibatch of 250 pairs drawn afresh for
 every update (pairs.draw_pairs, numpy.random.default_rng([SEED, 777])); cosine learning-rate schedule from 3e-3 to
-1.5e-4; ln gamma trainable from gamma = 1; initial operators with Gaussian entries of standard deviation
-sigma / sqrt(d) from numpy.random.default_rng([SEED, D]) (the same single-qudit operators in every model; J and the
+1.5e-4; ln gamma trainable from gamma = 1; random initial coefficients of the scale sigma
+(core.init_params) from numpy.random.default_rng([SEED, D]) (the same single-qudit operators in every model; J and the
 two-body class coefficients start at zero). Test: the fixed 10 000 test pairs of stored/test_pairs_<TASK>.npz, exact
 diagonalisation, double precision, both readouts.
 Output: results/pairs/run_<TASK>_d<D>_<MODEL>_s<SEED>.{log,npz}.

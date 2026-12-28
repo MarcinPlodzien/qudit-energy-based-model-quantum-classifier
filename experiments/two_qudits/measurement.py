@@ -1,4 +1,5 @@
-"""Gradient of the energy loss of two qudits from local measurements (paper, end of Sec. V A, Appendix C 1 and C 3).
+"""Gradient of the energy loss of two qudits from local measurements (paper, end of Sec. IV A;
+derivation in Secs. 14 and 16 of the companion notebook).
 
 Pipeline: joint outcome probabilities of product measurements in the single-qudit pair bases  ->  two-qudit
 reduced state rho_12 (linear pair inversion on each qudit)  ->  correlators C_ab = <L_a (x) L_b>, a, b = 0..d^2-1
@@ -40,7 +41,7 @@ def pair_bases(d):
 
 def inversion_tensor(d):
     """R (M, d, d, d): rho = sum_{b,u} q[b, u] R[b, u] for the Born probabilities q[b, u] = <u_b| rho |u_b> of any
-    Hermitian rho (the pair inversion of Sec. III D 2 and Appendix A 2 as one linear map)."""
+    Hermitian rho (the pair inversion of Appendix A as one linear map)."""
     bases, info = pair_bases(d)
     R = np.zeros((len(bases), d, d, d), complex)
     for u in range(d):

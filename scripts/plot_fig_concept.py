@@ -1,22 +1,16 @@
-"""Fig. 1: the classical Hopfield network and its qudit counterpart, each as "learn once, then use on a new input".
+"""Fig. 1: the qudit classifier, trained once and then used on a new input.
 
-Left, Hopfield network (schematic)
-(a) Storing: the patterns xi^(n) fix the couplings J_pq of the Ising spins s_p = +-1 by the Hebbian rule.
-(c) Recall: the energy over the spin configurations has a valley at each stored pattern, and zero-temperature
-    dynamics brings a corrupted copy down the slope into the valley of its pattern.
-
-Right, qudit classifier
-(b) Learning: the training images with their classes fix the Hermitian operators, the pixel operator X_ij of every
+(a) Learning: the training images with their classes fix the Hermitian operators, the pixel operator X_ij of every
     pixel and the class operator Y_k of every class (schematic, with three training images).
-(d) Energy readout: a new image x and the class vector y^(k) of every candidate class k set the data Hamiltonian
+(b) Energy readout: a new image x and the class vector y^(k) of every candidate class k set the data Hamiltonian
     H_k = H_D(x, y^(k)) of one qudit of d levels, whose lowest eigenvalue is the class energy E_k. The plot shows the
     ten computed class energies of one test image for the stored operators trained on the energy loss. The lowest
     one is at the predicted class, which is the true class.
-(e) Measurement readout: the image alone sets the class-free data Hamiltonian H_D(x, 0), and the class operators are
+(c) Measurement readout: the image alone sets the class-free data Hamiltonian H_D(x, 0), and the class operators are
     measured in its ground state, the class-free state. The plot shows the ten computed values ybar_k + kappa f_k of
     the same test image.
 
-The plots of panels (d) and (e) are data. The script recomputes the ten class energies in double precision with the
+The plots of panels (b) and (c) are data. The script recomputes the ten class energies in double precision with the
 package (Quimera.jax) from the stored operators, checks that their minimum is at the stored prediction and at the
 true class, and stores them in results/concept_energies.npz together with the stored single-precision class
 energies. The image is the first test image of the digit EXAMPLE_CLASS that the energy readout classifies correctly.
@@ -54,7 +48,7 @@ ORANGE = RED
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 DATASET, DIMENSION, LOSS, SEED = "mnist", 8, "energy", 0
-EXAMPLE_CLASS = 5  # digit of the test image of panels (d) and (e)
+EXAMPLE_CLASS = 5  # digit of the test image of panels (b) and (c)
 
 
 def compute(results, data_dir):
@@ -85,7 +79,7 @@ def compute(results, data_dir):
         # The class energy has its minimum at the predicted class, and the prediction is correct.
         assert energies.argmin() == stored.argmin() == prediction[index] == classes[index]
         np.testing.assert_allclose(energies, stored, atol=2e-3)
-        # Illustration of panel (b): three test digits as stored patterns and a noisy copy of the first one.
+        # Three test digits and a noisy copy of the first one. They are kept in the file but not drawn.
         patterns = np.clip(data.test[:3] + data.mean, 0, 1)
         noise = np.random.default_rng(0).normal(0, 0.45, patterns[0].shape)
         np.savez_compressed(
@@ -165,115 +159,6 @@ def matrix_icon(axis, corner, cell=0.26, height_ratio=1.0, seed=0, step=0.15):
                         zorder=3 - layer,
                     )
                 )
-
-
-def hopfield_storing(axis, patterns):
-    """(a) left part: the stored patterns and the Hebbian rule that turns them into couplings."""
-    blank(axis)
-    for k in range(3):
-        thumbnail(axis, patterns[k], (1.4 + 2.6 * k, 3.9), 2.3, 1.9, edge=BLUE)
-        axis.text(
-            1.4 + 2.6 * k,
-            2.8,
-            rf"$\boldsymbol{{\xi}}^{{({k + 1})}}$",
-            ha="center",
-            va="top",
-            fontsize=9,
-        )
-    axis.text(4.0, 5.05, "stored patterns", ha="center", va="bottom", fontsize=8.5, color=BLUE)
-    arrow(axis, (7.9, 3.9), (9.9, 3.9), width=1.0, clip_on=False)
-    axis.text(8.9, 4.3, "Hebbian\nrule", ha="center", va="bottom", fontsize=7.5)
-    axis.text(
-        4.6,
-        0.7,
-        r"$J_{pq}=\frac{1}{N_{\mathrm{s}}}\sum_{n=1}^{N_{\mathrm{pat}}}\xi^{(n)}_p\,\xi^{(n)}_q$",
-        ha="center",
-        va="center",
-        fontsize=9,
-    )
-
-
-def hopfield_network(axis):
-    """(a) right part: Ising spins coupled by J_pq."""
-    n = 6
-    angles = np.pi / 2 + 2 * np.pi * np.arange(n) / n
-    xy = np.c_[np.cos(angles), np.sin(angles)]
-    spins = (1, -1, 1, 1, -1, 1)
-    for i in range(n):
-        for j in range(i + 1, n):
-            axis.plot(*xy[[i, j]].T, color=GREY, lw=0.5, alpha=0.6, zorder=1)
-    for (x, y), s in zip(xy, spins):
-        axis.add_patch(plt.Circle((x, y), 0.27, facecolor="white", edgecolor="k", lw=0.8, zorder=2))
-        arrow(
-            axis,
-            (x, y - 0.2 * s),
-            (x, y + 0.2 * s),
-            colour=BLUE if s > 0 else RED,
-            width=1.0,
-            scale=4.5,
-            zorder=3,
-        )
-    axis.text(xy[0, 0] + 0.38, xy[0, 1] + 0.2, r"$s_p=\pm1$", fontsize=9, ha="left", va="center")
-    axis.text(
-        0.0,
-        -0.05,
-        r"$J_{pq}$",
-        fontsize=9,
-        ha="center",
-        va="center",
-        bbox=dict(facecolor="white", edgecolor="none", pad=0.6),
-    )
-    axis.set_xlim(-1.3, 1.6)
-    axis.set_ylim(-1.35, 1.6)
-    axis.set_aspect("equal")
-    axis.axis("off")
-
-
-def hopfield_landscape(axis, patterns, corrupted):
-    """(c) Schematic energy over the configurations: a stored pattern in every valley, and a corrupted copy of the
-    first pattern on the slope, which the dynamics brings down into the valley of its pattern."""
-    q = np.linspace(0, 10, 600)
-    minima = (1.8, 5.0, 8.2)
-    energy = 1.0 - sum(
-        np.exp(-((q - m) ** 2) / 0.9) * depth for m, depth in zip(minima, (1.0, 0.85, 0.95))
-    )
-    energy += 0.03 * (q - 5) ** 2 / 5
-    axis.plot(q, energy, color="k", lw=1.2)
-    for k, m in enumerate(minima):
-        e = np.interp(m, q, energy)
-        axis.plot(m, e, "o", color=BLUE, ms=4.5, zorder=3)
-        thumbnail(axis, patterns[k], (m, e - 0.36), 1.25, 0.4, edge=BLUE)
-        axis.text(
-            m + 0.85,
-            e - 0.36,
-            rf"$\boldsymbol{{\xi}}^{{({k + 1})}}$",
-            ha="left",
-            va="center",
-            fontsize=9,
-        )
-    start = 2.75
-    e0 = np.interp(start, q, energy)
-    thumbnail(axis, corrupted, (start + 0.2, e0 + 0.1), 1.25, 0.4, edge=RED)
-    arrow(
-        axis,
-        (start - 0.45, e0 - 0.2),
-        (minima[0] + 0.5, np.interp(minima[0] + 0.5, q, energy) + 0.1),
-        colour=RED,
-        width=1.1,
-        connectionstyle="arc3,rad=0.2",
-    )
-    axis.text(
-        start + 0.2, e0 + 0.36, "corrupted copy", fontsize=8, ha="center", va="bottom", color=RED
-    )
-    axis.set_xlim(0, 10)
-    axis.set_ylim(-0.95, 1.7)
-    axis.set_xticks([])
-    axis.set_yticks([])
-    axis.set_xlabel(r"spin configuration $\boldsymbol{s}$", labelpad=3)
-    axis.set_ylabel(r"energy $E(\boldsymbol{s})$", labelpad=3)
-    axis.tick_params(which="both", top=False, right=False)
-    for side in ("top", "right"):
-        axis.spines[side].set_visible(False)
 
 
 def qudit_learning(axis, images, classes):
@@ -468,6 +353,36 @@ def plot_class_expectations(axis, stored):
     )
 
 
+def draw(stored, out):
+    fig = plt.figure(figsize=(TWO_COLUMNS, 2.95))
+    learning = fig.add_axes([0.035, 0.655, 0.60, 0.29])
+    left, right = 0.05, 0.99
+    grid = fig.add_gridspec(1, 4, width_ratios=(0.5, 1.0, 0.5, 1.0), left=left, right=right,
+                            top=0.5, bottom=0.14, wspace=0.42)
+    unit_e, levels, unit_m, bars = (fig.add_subplot(grid[0, c]) for c in range(4))
+    qudit_learning(learning, stored["train_images"], stored["train_classes"])
+    qudit_unit(unit_e, stored["image"], "energy")
+    plot_class_energies(levels, stored)
+    qudit_unit(unit_m, stored["image"], "measurement")
+    plot_class_expectations(bars, stored)
+    centre = 0.825
+    fig.text(centre, 0.925, "data Hamiltonian of any image $\\boldsymbol{x}$\nwith any class vector $\\boldsymbol{y}$",
+             ha="center", va="center", fontsize=8.5)
+    fig.text(0.685, 0.785,
+             r"$\hat H_{\mathscr{D}}(\boldsymbol{x},\boldsymbol{y})=\frac{1}{2}\sum_{i,j=1}^{L}(\hat X_{ij}-x_{ij}\mathbb{1})^2$",
+             ha="left", va="center", fontsize=9)
+    fig.text(0.765, 0.655, r"$+\,\frac{1}{2}\sum_{k'=1}^{K}(\hat Y_{k'}-y_{k'}\mathbb{1})^2$",
+             ha="left", va="center", fontsize=9)
+    fig.add_artist(FancyArrowPatch((0.622, 0.843), (0.655, 0.843), arrowstyle="-|>", mutation_scale=8,
+                                     color="k", lw=1.0, shrinkA=0, shrinkB=0, transform=fig.transFigure))
+    for y, text in ((0.80, "learned once"), (0.32, "used on a new input")):
+        fig.text(0.004, y, text, rotation=90, ha="left", va="center", fontsize=8.5, style="italic")
+    for axis, letter, x, y in ((learning, "(a)", 0.0, 1.0), (unit_e, "(b)", 0.0, 1.08), (unit_m, "(c)", 0.0, 1.08)):
+        axis.text(x, y, letter, transform=axis.transAxes, ha="left", va="top")
+    fig.savefig(out / "fig_concept.pdf")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -482,117 +397,8 @@ def main():
     with np.load(args.results / "concept_energies.npz") as f:
         stored = {key: f[key] for key in f.files}
     use_paper_style()
-    fig = plt.figure(figsize=(TWO_COLUMNS, 3.3))
-    # two columns: the Hopfield network (left third) and the qudit classifier (right); two rows: learned once, then used
-    split = 0.352
-    hopfield_top = fig.add_gridspec(
-        1,
-        2,
-        width_ratios=(1.25, 0.85),
-        left=0.04,
-        right=split - 0.012,
-        top=0.925,
-        bottom=0.66,
-        wspace=0.12,
-    )
-    qudit_top = fig.add_gridspec(1, 1, left=split + 0.02, right=0.99, top=0.925, bottom=0.66)
-    hopfield_bottom = fig.add_gridspec(
-        1, 1, left=0.062, right=split - 0.02, top=0.455, bottom=0.135
-    )
-    qudit_bottom = fig.add_gridspec(
-        1,
-        4,
-        width_ratios=(0.62, 1.0, 0.62, 1.0),
-        left=split + 0.025,
-        right=0.99,
-        top=0.455,
-        bottom=0.135,
-        wspace=0.62,
-    )
-    storing, network = (fig.add_subplot(hopfield_top[0, column]) for column in range(2))
-    learning = fig.add_subplot(qudit_top[0, 0])
-    landscape = fig.add_subplot(hopfield_bottom[0, 0])
-    unit_energy, levels, unit_measurement, bars = (
-        fig.add_subplot(qudit_bottom[0, column]) for column in range(4)
-    )
-    hopfield_storing(storing, stored["pattern_images"])
-    hopfield_network(network)
-    qudit_learning(learning, stored["train_images"], stored["train_classes"])
-    hopfield_landscape(landscape, stored["pattern_images"], stored["corrupted_image"])
-    qudit_unit(unit_energy, stored["image"], "energy")
-    plot_class_energies(levels, stored)
-    qudit_unit(unit_measurement, stored["image"], "measurement")
-    plot_class_expectations(bars, stored)
-    # titles of the columns and rows, and the divider between the two models
-    fig.text(
-        (0.03 + split) / 2,
-        0.995,
-        "Hopfield network",
-        ha="center",
-        va="top",
-        fontsize=10,
-        fontweight="bold",
-    )
-    fig.text(
-        (split + 0.99) / 2,
-        0.995,
-        "Qudit classifier",
-        ha="center",
-        va="top",
-        fontsize=10,
-        fontweight="bold",
-    )
-    fig.text(
-        0.004,
-        0.79,
-        "learned once",
-        rotation=90,
-        ha="left",
-        va="center",
-        fontsize=8.5,
-        style="italic",
-    )
-    fig.text(
-        0.004,
-        0.3,
-        "used on a new input",
-        rotation=90,
-        ha="left",
-        va="center",
-        fontsize=8.5,
-        style="italic",
-    )
-    fig.add_artist(plt.Line2D([split, split], [0.02, 0.985], color=GREY, lw=0.6, ls=(0, (4, 3))))
-    # the one construction that the two readouts share
-    centre = (split + 0.99) / 2
-    fig.text(
-        centre,
-        0.625,
-        r"the same operators give the data Hamiltonian of any image $\boldsymbol{x}$ with any class vector $\boldsymbol{y}$",
-        ha="center",
-        va="center",
-        fontsize=8.5,
-    )
-    fig.text(
-        centre,
-        0.555,
-        r"$\hat H_{\mathscr{D}}(\boldsymbol{x},\boldsymbol{y})=\frac{1}{2}\sum_{i,j=1}^{L}(\hat X_{ij}-x_{ij}\mathbb{1})^2"
-        r"+\frac{1}{2}\sum_{k'=1}^{K}(\hat Y_{k'}-y_{k'}\mathbb{1})^2$",
-        ha="center",
-        va="center",
-        fontsize=9,
-    )
-    for axis, letter, x, y in (
-        (storing, "(a)", -0.02, 1.0),
-        (learning, "(b)", 0.0, 1.0),
-        (landscape, "(c)", -0.14, 1.08),
-        (unit_energy, "(d)", 0.0, 1.08),
-        (unit_measurement, "(e)", 0.0, 1.08),
-    ):
-        axis.text(x, y, letter, transform=axis.transAxes, ha="left", va="top")
     args.figures.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.figures / "fig_concept.pdf")
-    plt.close(fig)
+    draw(stored, args.figures)
     print(
         "saved",
         args.figures / "fig_concept.pdf",

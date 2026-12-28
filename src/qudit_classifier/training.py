@@ -55,8 +55,8 @@ def train(
     """Minimise the loss "energy" or "measurement" on the training images x (n, L^2) with their integer classes (n,);
     class_vectors (K, K) holds the class vectors y^(k) = kappa (e_k - f) as rows.
 
-    The initial operators are built from Gaussian matrices whose entries have the standard deviation of the joint
-    training vectors z = [x, y^(k)] divided by sqrt(d) (operators.init_parameters), and gamma starts at 1.
+    The initial coefficients are independent Gaussian random numbers whose scale is the standard deviation of the
+    entries of the joint training vectors z = [x, y^(k)] (operators.init_parameters), and gamma starts at 1.
     Returns the parameters, the loss history array [(step, loss)] and the wall time in seconds.
     """
     num_pixels = images.shape[1]

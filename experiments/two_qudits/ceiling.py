@@ -6,8 +6,8 @@ diagonal cells and different pairs uniform over the n(n-1) off-diagonal cells:
     the order of the 2n numbers g_a and -h_b, so the grid g in {0..2n}, h in {-2n..0} - 1/2 realises every pattern);
 (2) exact maximisation by mixed-integer linear programming (HiGHS through scipy.optimize.milp) for n = 2..10;
 (3) the closed form max_s 1/2 [ s/n + 1 - s(s-1)/(2n(n-1)) ].
-This is the bound of 3/4 for separate qudits (paper, Sec. V C and Appendix C 2). Prints only; the output of the run
-of the paper is stored/ceiling.log (the times in it depend on the machine).
+This is the bound of 3/4 for separate qudits (paper, Sec. IV B). Prints only; the output of the archived run
+is stored/ceiling.log (the times in it depend on the machine).
 
 usage: python experiments/two_qudits/ceiling.py"""
 import os, itertools, time

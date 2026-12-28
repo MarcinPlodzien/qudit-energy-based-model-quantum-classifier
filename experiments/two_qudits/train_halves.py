@@ -1,13 +1,13 @@
-"""Train one model on images divided between two qudits (paper, Sec. V B and Table I) and test it.
+"""Train one model on images divided between two qudits (paper, Sec. IV C) and test it.
 
 usage: train_halves.py DATASET D MODEL SEED [--processes N] [--steps T] [--output-dir DIR]
   DATASET   mnist | fashion
   MODEL     single | uncoupled | induced | explicit | induced+explicit | twobody_class
 The left half of every image (columns 0-13) is on qudit 1 and the right half (columns 14-27) on qudit 2; the model
-"single" is one qudit of D levels with the whole image. Protocol of Appendix B 1 and C 4: first 20 000 training
+"single" is one qudit of D levels with the whole image. Protocol of Appendix C 1: first 20 000 training
 images, kappa = 2, 4 000 Adam updates, minibatches of 250 distinct images, cosine learning-rate schedule from 3e-3 to
-1.5e-4, ln gamma trainable from gamma = 1, initial operators with Gaussian entries of standard deviation
-sigma / sqrt(d). Test: all 10 000 test images, exact diagonalisation, double precision, both readouts.
+1.5e-4, ln gamma trainable from gamma = 1, random initial coefficients of the scale sigma
+(core.init_params). Test: all 10 000 test images, exact diagonalisation, double precision, both readouts.
 The initial operators come from numpy.random.default_rng([SEED, D]) and the minibatches from
 numpy.random.default_rng([SEED, 777]), so all two-qudit models of one seed share both.
 Output: results/halves/run_<DATASET>_d<D>_<MODEL>_s<SEED>.{log,npz}.

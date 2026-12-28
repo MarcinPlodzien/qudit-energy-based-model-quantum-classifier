@@ -1,4 +1,4 @@
-"""Two-qudit code (experiments/two_qudits/core.py) against the equations of Sec. V and Appendix C of the paper."""
+"""Two-qudit code (experiments/two_qudits/core.py) against the equations of Sec. IV of the paper."""
 import numpy as np
 import pytest
 
@@ -136,7 +136,7 @@ def test_uncoupled_has_no_interaction(core):
     x2b = np.random.default_rng(9).normal(size=x2.shape)
     E2, st2 = core.solve(p, "uncoupled", x1, x2b, cv)
     assert np.abs(st["rho1"] - st2["rho1"]).max() < 1e-12
-    # (d) additivity E(a, b) + E(a', b') = E(a, b') + E(a', b), the property behind Eq. (46)
+    # (d) additivity E(a, b) + E(a', b') = E(a, b') + E(a', b), the property behind Eq. (30)
     Ea = core.solve(p, "uncoupled", x1, x2[::-1], cv)[0]
     lhs = E + E[::-1]
     rhs = Ea + Ea[::-1]
@@ -231,7 +231,7 @@ def test_loss_is_the_cross_entropy_of_the_paper(core, mode):
     gamma = float(np.exp(p["lng"]))
     assert abs(loss - ref.loss_from_energies(E, classes, gamma)) < 1e-12
     assert abs(core.loss_only(p, mode, x1, x2, cv, classes) - loss) < 1e-14
-    # Eq. (23)
+    # Eq. (13)
     pk = np.exp(-gamma * E)
     pk /= pk.sum(1, keepdims=True)
     dlng = np.mean(gamma * (E[np.arange(len(classes)), classes] - (pk * E).sum(1)))
@@ -283,7 +283,7 @@ def test_gradient_against_jax_autodiff_of_independent_hamiltonian(core, mode, d,
 
 
 def test_printed_derivative_formulas_appendix_C(core):
-    """Eqs. (C1), (C2), (C3) for single energies, by finite differences of E_k."""
+    """Eqs. (14.6)-(14.8) of the companion notebook for single energies, by finite differences of E_k."""
     d, N1, N2, K = 3, 2, 2, 2
     G = ref.basis(d)
     I, ID = np.eye(d), np.eye(d * d)
@@ -333,7 +333,7 @@ def test_both_readouts_in_evaluate(core, mode):
         Ek = np.array([ref.ground(build(cv[k]))[0] for k in range(K)])
         assert np.abs(ev["E"][n] - Ek).max() < 1e-12
         assert np.abs(ev["Etilde"][n] - Et).max() < 1e-11            # single-state energy with the model's own H_k
-        assert (Et - Ek).min() > -1e-12                              # energy lowering, Eq. (36)
+        assert (Et - Ek).min() > -1e-12                              # energy lowering, Eq. (22)
         assert ev["pred_energy"][n] == Ek.argmin()
         assert ev["pred_measurement"][n] == Et.argmin()              # measurement readout, unequal f
         if mode != "single":
@@ -367,7 +367,8 @@ def test_entropy_definition_and_bounds(core):
 
 
 def test_initial_scale_of_operators(core):
-    """Appendix B: P, Q Gaussian with standard deviation scale / sqrt(d); operator (P + P^T)/2 + i (Q - Q^T)/2."""
+    """Appendix C 1, as drawn in the code: P, Q Gaussian with standard deviation scale / sqrt(d);
+    operator (P + P^T)/2 + i (Q - Q^T)/2."""
     d, n, scale = 4, 20000, 0.37
     p = core.init_params(np.random.default_rng(0), "uncoupled", d, n, n, 2, scale)
     Z = core.ops(p["t1"])

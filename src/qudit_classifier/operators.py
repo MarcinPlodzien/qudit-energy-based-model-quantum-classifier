@@ -7,7 +7,7 @@ Y_k. In the code they are the arrays X (L^2, d, d), pixels in row-major order, a
 Z (L^2 + K, d, d): joint operators Z_a of the paper, the pixel operators X_ij first (a = (i-1)L + j), then the class
 operators Y_k (a = L^2 + k), with the joint coefficients theta (L^2 + K, d^2), the rows w_ij followed by the rows v_k.
 
-Trained parameters (paper, Sec. "Hilbert space, pixel operators and class operators"). With Lambda_0 the identity
+Trained parameters (paper, Sec. "Data, class vectors and parametrisation"). With Lambda_0 the identity
 and Lambda_mu, mu = 1, ..., d^2 - 1, the generalised Gell-Mann matrices, Tr Lambda_mu Lambda_nu = 2 delta_mu,nu,
 
     X_ij = sum_{mu=0}^{d^2-1} w_{ij,mu} Lambda_mu,      Y_k = sum_{mu=0}^{d^2-1} v_{k,mu} Lambda_mu,
@@ -17,9 +17,11 @@ with one real coefficient vector w_ij per pixel and one v_k per class. The train
 probabilities. Any real coefficients give Hermitian operators. A state enters every expectation value only through
 its Bloch vector n_mu = <psi|Lambda_mu|psi>, extended by n_0 = 1: xbar_ij = w_ij . n and ybar_k = v_k . n.
 
-Initial operators (paper, Appendix "Numerical methods"). Two real d x d matrices with independent Gaussian entries
-of standard deviation scale / sqrt(d) give the Hermitian matrix (P + P^T) / 2 + i (Q - Q^T) / 2, and its expansion
-coefficients are the initial w_ij or v_k.
+Initial coefficients (paper, Appendix "Training protocol"). The coefficients are independent Gaussian random numbers
+with zero mean and standard deviation scale / sqrt(2 d) for the Gell-Mann matrices and scale / d for the identity. The
+code draws them through two real d x d matrices P, Q with independent Gaussian entries of standard deviation
+scale / sqrt(d): the coefficients of the Hermitian matrix (P + P^T) / 2 + i (Q - Q^T) / 2 have exactly this
+distribution.
 
 Example
     >>> import jax
@@ -95,8 +97,9 @@ def init_parameters(key, num_pixels, num_classes, d, scale, gamma=1.0):
     """Initial coefficient vectors w (L^2, d^2) of the num_pixels pixel operators and v (K, d^2) of the num_classes
     class operators; gamma starts at the given value.
 
-    The initial operators are the Hermitian matrices (P + P^T)/2 + i (Q - Q^T)/2 of two real arrays with Gaussian
-    entries of standard deviation scale / sqrt(d). The Gaussian numbers are drawn in float32 and converted to the
+    The coefficients are independent Gaussian numbers of standard deviation scale / sqrt(2 d), and scale / d for the
+    identity. They are drawn as the coefficients of the Hermitian matrices (P + P^T)/2 + i (Q - Q^T)/2 of two real
+    arrays with Gaussian entries of standard deviation scale / sqrt(d). The Gaussian numbers are drawn in float32 and converted to the
     configured real dtype, so that a given key gives the same initial operators in single and in double precision.
     """
     key_p, key_q = jax.random.split(key)
@@ -174,7 +177,7 @@ def bloch_vector(psi):
 
 
 def symmetric_structure_constants(d):
-    """d_{mu nu lambda} = Tr[{Lambda_mu, Lambda_nu} Lambda_lambda] / 4, shape (d^2 - 1,) * 3 (paper, Eq. (A6))."""
+    """d_{mu nu lambda} = Tr[{Lambda_mu, Lambda_nu} Lambda_lambda] / 4, shape (d^2 - 1,) * 3."""
     gell_mann = gell_mann_matrices(d)
     anticommutators = np.einsum("mij,njk->mnik", gell_mann, gell_mann) + np.einsum(
         "nij,mjk->mnik", gell_mann, gell_mann
